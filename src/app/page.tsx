@@ -3,6 +3,7 @@ import { products, categories } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
+import { PUN_PACK } from "@/lib/pun-pack";
 
 export const dynamic = "force-dynamic";
 
@@ -193,6 +194,39 @@ export default async function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Pun Pack Bundle */}
+      <section className="bg-gradient-to-r from-grape via-bubblegum to-coral py-14 relative overflow-hidden">
+        <div className="absolute top-4 left-8 text-6xl opacity-20 rotate-12">
+          🎁
+        </div>
+        <div className="absolute bottom-4 right-8 text-6xl opacity-20 -rotate-12">
+          💌
+        </div>
+
+        <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
+          <h2
+            className="text-3xl md:text-5xl font-bold mb-3"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            🎁 Build a Pun Pack & Save {PUN_PACK.discountPercent}%
+          </h2>
+
+          <p className="text-lg md:text-xl mb-8 text-white/90">
+            Pick any {PUN_PACK.packSize} or more items — cards, shirts,
+            posters, mugs — and the bundle discount is applied automatically
+            at checkout. More puns, less money!
+          </p>
+
+          <Link
+            href="/pun-pack"
+            className="btn-fun inline-flex items-center gap-2 bg-white text-retro-dark font-bold text-xl px-10 py-5 rounded-full shadow-2xl"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Start Your Pun Pack 🎉
+          </Link>
         </div>
       </section>
 

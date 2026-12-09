@@ -40,6 +40,12 @@ export function Header() {
               Shop All
             </Link>
             <Link
+              href="/pun-pack"
+              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
+            >
+              🎁 Pun Pack
+            </Link>
+            <Link
               href="/shop?category=greeting-cards"
               className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
             >
@@ -100,6 +106,13 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
             >
               🛍️ Shop All
+            </Link>
+            <Link
+              href="/pun-pack"
+              className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
+              onClick={() => setMenuOpen(false)}
+            >
+              🎁 Build a Pun Pack
             </Link>
             <Link
               href="/shop?category=greeting-cards"
