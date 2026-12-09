@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { cartItems, products } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import {
-  PUN_PACK,
+  punPackDiscountPercent,
   punPackQualifies,
   discountedUnitCents,
 } from "@/lib/pun-pack";
@@ -61,16 +61,17 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Pun Pack bundle deal: once the cart reaches the pack size,
-    // every item gets the bundle discount.
+    // Pun Pack bundle deal: once the cart reaches a tier,
+    // every item gets that tier's discount.
     const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
     const bundleActive = punPackQualifies(totalQuantity);
+    const bundlePercent = punPackDiscountPercent(totalQuantity);
 
     const subtotal = items.reduce(
       (sum, item) =>
         sum +
         (bundleActive
-          ? discountedUnitCents(item.price) / 100
+          ? discountedUnitCents(item.price, totalQuantity) / 100
           : Number(item.price)) *
           item.quantity,
       0
@@ -84,11 +85,11 @@ export async function POST(request: NextRequest) {
           currency: "usd",
           product_data: {
             name: bundleActive
-              ? `${item.name} (Pun Pack -${PUN_PACK.discountPercent}%)`
+              ? `${item.name} (Pun Pack -${bundlePercent}%)`
               : item.name,
           },
           unit_amount: bundleActive
-            ? discountedUnitCents(item.price)
+            ? discountedUnitCents(item.price, totalQuantity)
             : Math.round(Number(item.price) * 100),
         },
         quantity: item.quantity,

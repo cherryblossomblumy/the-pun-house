@@ -3,13 +3,13 @@ import { db } from "@/db";
 import { products, categories } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { PunPackBuilder } from "@/components/PunPackBuilder";
-import { PUN_PACK } from "@/lib/pun-pack";
+import { PUN_PACK_MIN, PUN_PACK_TIERS } from "@/lib/pun-pack";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Build a Pun Pack 🎁 — The Pun House",
-  description: `Pick any ${PUN_PACK.packSize} or more items and save ${PUN_PACK.discountPercent}%. The perfect punny gift bundle!`,
+  description: `Pick any ${PUN_PACK_MIN.minItems} or more items and save ${PUN_PACK_MIN.discountPercent}% — ${PUN_PACK_TIERS[0].discountPercent}% off ${PUN_PACK_TIERS[0].minItems} or more. The perfect punny gift bundle!`,
 };
 
 async function getProducts() {
@@ -44,9 +44,11 @@ export default async function PunPackPage() {
           Build a <span className="rainbow-text">Pun Pack</span>
         </h1>
         <p className="text-lg text-gray-500 mt-3 max-w-xl mx-auto">
-          Pick any {PUN_PACK.packSize} or more items and save{" "}
-          {PUN_PACK.discountPercent}% on all of them. Mix cards, shirts,
-          posters, mugs — whatever makes you groan the most!
+          Pick any {PUN_PACK_MIN.minItems} or more items and save{" "}
+          {PUN_PACK_MIN.discountPercent}% on all of them — or grab{" "}
+          {PUN_PACK_TIERS[0].minItems}+ for {PUN_PACK_TIERS[0].discountPercent}
+          % off. Mix cards, shirts, posters, mugs — whatever makes you groan
+          the most!
         </p>
       </div>
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { PUN_PACK } from "@/lib/pun-pack";
+import { punPackDealText } from "@/lib/pun-pack";
 
 // Skinny scrolling banner shown at the very top of every page.
 // Edit the messages below to change what it says.
 const MESSAGES: { text: string; href?: string }[] = [
   {
-    text: `🎁 NEW: Build a Pun Pack — any ${PUN_PACK.packSize}+ items, save ${PUN_PACK.discountPercent}%`,
+    text: `🎁 NEW: Build a Pun Pack — ${punPackDealText()}`,
     href: "/pun-pack",
   },
   { text: "🚚 Free shipping on orders $35+" },

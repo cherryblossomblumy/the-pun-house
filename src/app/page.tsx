@@ -3,7 +3,7 @@ import { products, categories } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import { PUN_PACK } from "@/lib/pun-pack";
+import { PUN_PACK_MIN, PUN_PACK_TIERS } from "@/lib/pun-pack";
 
 export const dynamic = "force-dynamic";
 
@@ -211,13 +211,15 @@ export default async function HomePage() {
             className="text-3xl md:text-5xl font-bold mb-3"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            🎁 Build a Pun Pack & Save {PUN_PACK.discountPercent}%
+            🎁 Build a Pun Pack & Save up to {PUN_PACK_TIERS[0].discountPercent}%
           </h2>
 
           <p className="text-lg md:text-xl mb-8 text-white/90">
-            Pick any {PUN_PACK.packSize} or more items — cards, shirts,
-            posters, mugs — and the bundle discount is applied automatically
-            at checkout. More puns, less money!
+            Pick any {PUN_PACK_MIN.minItems} or more items — cards, shirts,
+            posters, mugs — and save {PUN_PACK_MIN.discountPercent}%, or{" "}
+            {PUN_PACK_TIERS[0].minItems}+ for {PUN_PACK_TIERS[0].discountPercent}
+            % off. The discount is applied automatically at checkout. More
+            puns, less money!
           </p>
 
           <Link

@@ -3,7 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
-import { PUN_PACK, punPackQualifies } from "@/lib/pun-pack";
+import {
+  PUN_PACK_TIERS,
+  punPackDiscountPercent,
+  punPackQualifies,
+} from "@/lib/pun-pack";
 
 interface PackProduct {
   id: number;
@@ -35,11 +39,14 @@ export function PunPackBuilder({ products }: { products: PackProduct[] }) {
     0
   );
   const qualifies = punPackQualifies(selected.length);
-  const savings = qualifies
-    ? (listTotal * PUN_PACK.discountPercent) / 100
-    : 0;
+  const discountPercent = punPackDiscountPercent(selected.length);
+  const savings = qualifies ? (listTotal * discountPercent) / 100 : 0;
   const packTotal = listTotal - savings;
-  const needed = Math.max(0, PUN_PACK.packSize - selected.length);
+  // The next tier the shopper can unlock, if any.
+  const nextTier = [...PUN_PACK_TIERS]
+    .reverse()
+    .find((tier) => tier.minItems > selected.length);
+  const needed = nextTier ? nextTier.minItems - selected.length : 0;
 
   const addPack = async () => {
     setAdding(true);
@@ -60,12 +67,15 @@ export function PunPackBuilder({ products }: { products: PackProduct[] }) {
         <div className="font-bold text-retro-dark">
           {qualifies ? (
             <span>
-              🎉 Pack unlocked! {selected.length} items — you save{" "}
+              🎉 {discountPercent}% off unlocked! {selected.length} items —
+              you save{" "}
               <span className="text-coral">${savings.toFixed(2)}</span>
+              {nextTier &&
+                ` · add ${needed} more for ${nextTier.discountPercent}% off`}
             </span>
           ) : (
             <span>
-              Pick {needed} more to unlock {PUN_PACK.discountPercent}% off
+              Pick {needed} more to unlock {nextTier?.discountPercent}% off
               {selected.length > 0 && ` (${selected.length} picked)`}
             </span>
           )}
@@ -105,8 +115,17 @@ export function PunPackBuilder({ products }: { products: PackProduct[] }) {
       </div>
 
       <p className="text-center text-sm text-gray-400 mb-6">
-        The {PUN_PACK.discountPercent}% bundle discount is applied
-        automatically at checkout.
+        The bundle discount is applied automatically at checkout:{" "}
+        {[...PUN_PACK_TIERS]
+          .reverse()
+          .map(
+            (tier, i) =>
+              `${i > 0 ? ", " : ""}${tier.discountPercent}% off ${
+                tier.minItems
+              }+ items`
+          )
+          .join("")}
+        .
       </p>
 
       {/* Product picker grid */}
