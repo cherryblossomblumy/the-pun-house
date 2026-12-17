@@ -63,15 +63,16 @@ export function Header() {
           <div className="flex items-center gap-4">
             <Link
               href="/cart"
-              className="relative btn-fun bg-gradient-to-r from-bubblegum to-grape text-white px-4 py-2 rounded-full font-bold text-lg shadow-lg flex items-center gap-2"
+              aria-label={totalItems ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"}
+              className="relative btn-fun bg-gradient-to-r from-bubblegum to-grape text-white px-3 sm:px-4 py-2 min-h-11 rounded-full font-bold text-lg shadow-lg flex shrink-0 items-center gap-2 whitespace-nowrap"
             >
-              🛒
+              <span aria-hidden="true">🛒</span>
+              <span className="hidden sm:inline">Cart</span>
               {totalItems > 0 && (
-                <span className="absolute -top-2 -right-2 bg-sunshine text-retro-dark rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold animate-pop-in">
-                  {totalItems}
+                <span aria-hidden="true" className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-sunshine px-1.5 text-xs font-bold tabular-nums text-retro-dark">
+                  {totalItems > 99 ? "99+" : totalItems}
                 </span>
               )}
-              <span className="hidden sm:inline">Cart</span>
             </Link>
 
             <button
