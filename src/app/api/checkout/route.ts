@@ -3,6 +3,11 @@ import Stripe from "stripe";
 import { db } from "@/db";
 import { cartItems, products } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import {
+  punPackDiscountPercent,
+  punPackQualifies,
+  discountedUnitCents,
+} from "@/lib/pun-pack";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -56,8 +61,19 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    // Pun Pack bundle deal: once the cart reaches a tier,
+    // every item gets that tier's discount.
+    const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+    const bundleActive = punPackQualifies(totalQuantity);
+    const bundlePercent = punPackDiscountPercent(totalQuantity);
+
     const subtotal = items.reduce(
-      (sum, item) => sum + Number(item.price) * item.quantity,
+      (sum, item) =>
+        sum +
+        (bundleActive
+          ? discountedUnitCents(item.price, totalQuantity) / 100
+          : Number(item.price)) *
+          item.quantity,
       0
     );
 
@@ -68,9 +84,13 @@ export async function POST(request: NextRequest) {
         price_data: {
           currency: "usd",
           product_data: {
-            name: item.name,
+            name: bundleActive
+              ? `${item.name} (Pun Pack -${bundlePercent}%)`
+              : item.name,
           },
-          unit_amount: Math.round(Number(item.price) * 100),
+          unit_amount: bundleActive
+            ? discountedUnitCents(item.price, totalQuantity)
+            : Math.round(Number(item.price) * 100),
         },
         quantity: item.quantity,
       }));
