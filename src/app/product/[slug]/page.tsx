@@ -3,6 +3,7 @@ import { products, categories } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { NotifyMe } from "@/components/NotifyMe";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { ProductGallery } from "@/components/ProductGallery";
 
@@ -81,6 +82,7 @@ export default async function ProductPage({
       featured: products.featured,
       bestSeller: products.bestSeller,
       stockCount: products.stockCount,
+      notifyOnly: products.notifyOnly,
       categoryName: categories.name,
       categorySlug: categories.slug,
       categoryEmoji: categories.emoji,
@@ -135,7 +137,7 @@ export default async function ProductPage({
       priceCurrency: "USD",
       price: parseFloat(product.price).toFixed(2),
       availability:
-        product.stockCount > 0
+        product.stockCount > 0 && !product.notifyOnly
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
@@ -271,6 +273,10 @@ export default async function ProductPage({
               </p>
             </div>
 
+            {product.notifyOnly ? <div className="space-y-3 mb-6">
+              <p className="font-bold text-grape">Coming soon</p>
+              <NotifyMe slug={slug} />
+            </div> : <>
             {/* Stock */}
             {product.stockCount > 0 ? (
               <div className="flex items-center gap-2 mb-6">
@@ -297,6 +303,8 @@ export default async function ProductPage({
 
             {/* Add to Cart */}
             <AddToCartButton productId={product.id} />
+
+            </>}
 
             {/* Perks */}
             <div className="grid grid-cols-2 gap-3 mt-6">

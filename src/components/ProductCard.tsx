@@ -13,6 +13,7 @@ interface ProductCardProps {
   image: string;
   bestSeller: boolean;
   featured: boolean;
+  notifyOnly?: boolean;
   categoryEmoji?: string;
 }
 
@@ -27,6 +28,7 @@ export function ProductCard({
   bestSeller,
   featured,
   categoryEmoji,
+  notifyOnly,
 }: ProductCardProps) {
   const { addToCart, isLoading } = useCart();
 
@@ -100,13 +102,14 @@ export function ProductCard({
         </div>
 
         {/* Add to Cart Button */}
+        {notifyOnly ? <Link href={`/product/${slug}`} className="block text-center mt-4 bg-grape text-white font-bold py-3 rounded-2xl">Notify me</Link> :
         <button
           onClick={() => addToCart(id)}
           disabled={isLoading}
           className="btn-fun mt-4 w-full bg-gradient-to-r from-bubblegum to-grape text-white font-bold py-3 rounded-2xl shadow-lg text-sm disabled:opacity-50"
         >
           {isLoading ? "Adding..." : "🛒 Add to Cart"}
-        </button>
+        </button>}
       </div>
     </div>
   );

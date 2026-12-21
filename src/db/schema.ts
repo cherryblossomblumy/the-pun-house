@@ -8,6 +8,9 @@ import {
   timestamp,
   boolean,
   jsonb,
+  customType,
+  primaryKey,
+  uniqueIndex,
 } from "drizzle-orm/pg-core";
 
 export const categories = pgTable("categories", {
@@ -18,6 +21,22 @@ export const categories = pgTable("categories", {
   description: text("description"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const catalogReleases = pgTable("catalog_releases", {
+  id: varchar("id", { length: 64 }).primaryKey(),
+  draft: jsonb("draft").notNull(),
+  cap: integer("cap").notNull(),
+  publishedAt: timestamp("published_at"),
+  acceptingOrders: boolean("accepting_orders").notNull().default(false),
+});
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+export const catalogReleaseMedia = pgTable("catalog_release_media", {
+  releaseId: varchar("release_id", { length: 64 }).notNull().references(() => catalogReleases.id),
+  slug: varchar("slug", { length: 255 }).notNull(),
+  role: varchar("role", { length: 8 }).notNull(),
+  image: bytea("image").notNull(),
+}, (t) => [primaryKey({ columns: [t.releaseId,t.slug,t.role] })]);
 
 export const products = pgTable("products", {
   id: serial("id").primaryKey(),
@@ -36,6 +55,8 @@ categoryId: integer("category_id")
   bestSeller: boolean("best_seller").default(false).notNull(),
   stockCount: integer("stock_count").default(100).notNull(),
 
+  releaseId: varchar("release_id", { length: 64 }).references(() => catalogReleases.id),
+  notifyOnly: boolean("notify_only").notNull().default(false),
   published: boolean("published").default(true).notNull(),
 
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -90,3 +111,10 @@ export const cartItems = pgTable("cart_items", {
   quantity: integer("quantity").default(1).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
+
+export const availabilityRequests = pgTable("availability_requests", {
+  id: serial("id").primaryKey(),
+  productId: integer("product_id").references(() => products.id).notNull(),
+  email: varchar("email",{length:254}).notNull(),
+  requestedAt: timestamp("requested_at").defaultNow().notNull(),
+},t=>[uniqueIndex("availability_requests_product_email").on(t.productId,t.email)]);

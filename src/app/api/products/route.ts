@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
       categoryId: products.categoryId,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
       categoryName: categories.name,
       categorySlug: categories.slug,
       categoryEmoji: categories.emoji,

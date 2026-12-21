@@ -18,6 +18,7 @@ async function getFeaturedProducts() {
       image: products.image,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
       categoryEmoji: categories.emoji,
     })
     .from(products)
@@ -49,6 +50,7 @@ async function getBestSellers() {
       image: products.image,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
       categoryEmoji: categories.emoji,
     })
     .from(products)
@@ -265,6 +267,7 @@ export default async function HomePage() {
                 comparePrice={product.comparePrice}
                 image={product.image}
                 bestSeller={product.bestSeller}
+                notifyOnly={product.notifyOnly}
                 featured={product.featured}
                 categoryEmoji={product.categoryEmoji}
               />
@@ -310,6 +313,7 @@ export default async function HomePage() {
               comparePrice={product.comparePrice}
               image={product.image}
               bestSeller={product.bestSeller}
+              notifyOnly={product.notifyOnly}
               featured={product.featured}
               categoryEmoji={product.categoryEmoji}
             />

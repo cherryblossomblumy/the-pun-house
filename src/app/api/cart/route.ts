@@ -27,7 +27,8 @@ export async function GET(request: NextRequest) {
     .where(
       and(
         eq(cartItems.sessionId, sessionId),
-        eq(products.published, true)
+        eq(products.published, true),
+        eq(products.notifyOnly, false)
       )
     );
 
@@ -52,7 +53,8 @@ export async function POST(request: NextRequest) {
     .where(
       and(
         eq(products.id, Number(productId)),
-        eq(products.published, true)
+        eq(products.published, true),
+        eq(products.notifyOnly, false)
       )
     )
     .limit(1);
@@ -102,6 +104,9 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "Invalid" }, { status: 400 });
   }
 
+  const [available] = await db.select({id:cartItems.id}).from(cartItems).innerJoin(products,eq(cartItems.productId,products.id))
+    .where(and(eq(cartItems.id,itemId),eq(cartItems.sessionId,sessionId),eq(products.published,true),eq(products.notifyOnly,false))).limit(1);
+  if (!available) return NextResponse.json({error:"This item is not available for purchase."},{status:400});
   await db
     .update(cartItems)
     .set({ quantity })

@@ -23,6 +23,7 @@ export async function GET(
       categoryId: products.categoryId,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
       stockCount: products.stockCount,
       categoryName: categories.name,
       categorySlug: categories.slug,

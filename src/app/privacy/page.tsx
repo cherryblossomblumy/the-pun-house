@@ -90,6 +90,11 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+        <section className="bg-white rounded-3xl p-6 md:p-8 border-2 border-grape/10">
+          <h2 className="text-2xl font-bold mb-4">Availability Alerts</h2>
+          <p className="text-gray-700 leading-7">If you request an availability alert, we store your email address, the card you selected, and the time of the request. We use the address only for that card’s availability alert, not for newsletters or marketing lists. To withdraw a request, use the contact details below.</p>
+        </section>
+
         <section className="bg-cream rounded-3xl p-6 md:p-8 border-2 border-grape/10">
           <h2
             className="text-2xl font-bold text-retro-dark mb-4"

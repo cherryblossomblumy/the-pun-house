@@ -42,6 +42,8 @@ export default async function AdminPage() {
             </p>
           </div>
 
+          <Link href="/admin/availability-requests" className="rounded-xl border border-grape text-grape font-bold px-5 py-3">Availability requests</Link>
+
           <Link
             href="/admin/products/new"
             className="rounded-xl bg-grape text-white font-bold px-5 py-3 hover:opacity-90"

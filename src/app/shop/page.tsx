@@ -27,6 +27,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       image: products.image,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
       categorySlug: categories.slug,
       categoryEmoji: categories.emoji,
     })
@@ -125,6 +126,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 comparePrice={product.comparePrice}
                 image={product.image}
                 bestSeller={product.bestSeller}
+                notifyOnly={product.notifyOnly}
                 featured={product.featured}
                 categoryEmoji={product.categoryEmoji}
               />

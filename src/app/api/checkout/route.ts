@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { db } from "@/db";
 import { cartItems, products } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -33,6 +33,8 @@ export async function POST(request: NextRequest) {
         price: products.price,
         image: products.image,
         stockCount: products.stockCount,
+        notifyOnly: products.notifyOnly,
+        published: products.published,
       })
       .from(cartItems)
       .innerJoin(products, eq(cartItems.productId, products.id))
@@ -43,6 +45,14 @@ export async function POST(request: NextRequest) {
         { error: "Your cart is empty." },
         { status: 400 }
       );
+    }
+
+    const notForSale=items.filter(item=>item.notifyOnly || !item.published);
+    if (notForSale.length) {
+      // Remove only stale items that can no longer be purchased, never charge for them.
+      const remove=notForSale.map(item=>item.id);
+      await db.delete(cartItems).where(and(eq(cartItems.sessionId,sessionId),inArray(cartItems.id,remove)));
+      return NextResponse.json({error:"A coming-soon item was removed from this cart. Refresh your cart before checking out."},{status:409});
     }
 
     for (const item of items) {
