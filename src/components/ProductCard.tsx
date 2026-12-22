@@ -44,11 +44,6 @@ export function ProductCard({
     <div className="product-card bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-transparent hover:border-bubblegum relative group h-full flex flex-col">
       {/* Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
-        {bestSeller && (
-          <span className="bg-gradient-to-r from-sunshine to-coral text-retro-dark text-xs font-bold px-3 py-1 rounded-full shadow-md animate-bounce-gentle">
-            🔥 Best Seller
-          </span>
-        )}
         {discount > 0 && (
           <span className="sale-badge bg-gradient-to-r from-bubblegum to-grape text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
             💥 {discount}% OFF

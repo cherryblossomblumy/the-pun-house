@@ -38,39 +38,11 @@ async function getCategories() {
   return await db.select().from(categories);
 }
 
-async function getBestSellers() {
-  const results = await db
-    .select({
-      id: products.id,
-      name: products.name,
-      slug: products.slug,
-      tagline: products.tagline,
-      price: products.price,
-      comparePrice: products.comparePrice,
-      image: products.image,
-      featured: products.featured,
-      bestSeller: products.bestSeller,
-      notifyOnly: products.notifyOnly,
-      categoryEmoji: categories.emoji,
-    })
-    .from(products)
-    .innerJoin(categories, eq(products.categoryId, categories.id))
-    .where(
-      and(
-        eq(products.bestSeller, true),
-        eq(products.published, true)
-      )
-    )
-    .limit(4);
-
-  return results;
-}
 
 export default async function HomePage() {
-  const [featuredProducts, allCategories, bestSellers] = await Promise.all([
+  const [featuredProducts, allCategories] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
-    getBestSellers(),
   ]);
 
   return (
@@ -286,41 +258,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Best Sellers */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="text-center mb-10">
-          <h2
-            className="text-3xl md:text-4xl font-bold text-retro-dark"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            🔥 Best <span className="text-coral">Sellers</span>
-          </h2>
-
-          <p className="text-gray-500 mt-2 text-lg">
-            The puns everyone can&apos;t stop buying!
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bestSellers.map((product) => (
-            <ProductCard
-              key={product.id}
-              id={product.id}
-              name={product.name}
-              slug={product.slug}
-              tagline={product.tagline}
-              price={product.price}
-              comparePrice={product.comparePrice}
-              image={product.image}
-              bestSeller={product.bestSeller}
-              notifyOnly={product.notifyOnly}
-              featured={product.featured}
-              categoryEmoji={product.categoryEmoji}
-            />
-          ))}
-        </div>
-      </section>
-
       {/* Fun CTA Banner */}
       <section className="bg-gradient-to-r from-sunshine via-coral to-bubblegum py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
@@ -360,61 +297,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Reviews/Social Proof */}
-      <section className="max-w-7xl mx-auto px-4 py-16">
-        <div className="text-center mb-10">
-          <h2
-            className="text-3xl md:text-4xl font-bold text-retro-dark"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            💬 What Pun-Lovers Say
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              name: "Sarah M.",
-              avatar: "🦊",
-              text: "I bought the taco shirt for my dad and he hasn't stopped wearing it. Or making taco puns. Send help. 😂",
-              rating: 5,
-            },
-            {
-              name: "Jake T.",
-              avatar: "🐻",
-              text: "The greeting cards are AMAZING. My friends groan every time they open one and I live for it. Best $6 ever spent!",
-              rating: 5,
-            },
-            {
-              name: "Emma R.",
-              avatar: "🦄",
-              text: "The Space Cat-det poster is hanging in my office and it makes everyone smile. Quality is top-notch too!",
-              rating: 5,
-            },
-          ].map((review, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-2xl p-6 shadow-lg border-2 border-transparent hover:border-sunshine transition-colors"
-            >
-              <div className="flex items-center gap-3 mb-3">
-                <span className="text-3xl">{review.avatar}</span>
-
-                <div>
-                  <p className="font-bold text-retro-dark">{review.name}</p>
-
-                  <div className="text-sunshine">
-                    {"⭐".repeat(review.rating)}
-                  </div>
-                </div>
-              </div>
-
-              <p className="text-gray-600 italic">
-                &ldquo;{review.text}&rdquo;
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

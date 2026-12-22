@@ -54,11 +54,6 @@ export function ProductGallery({
       )}
 
       <div className="absolute top-4 left-4 flex flex-col gap-2">
-        {bestSeller && (
-          <span className="bg-gradient-to-r from-sunshine to-coral text-retro-dark text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">
-            🔥 Best Seller
-          </span>
-        )}
         {discount > 0 && (
           <span className="sale-badge bg-gradient-to-r from-bubblegum to-grape text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">
             💥 Save {discount}%!
