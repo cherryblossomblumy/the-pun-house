@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS availability_requests (
   UNIQUE (product_id,email)
 );
 CREATE INDEX IF NOT EXISTS availability_requests_product_time ON availability_requests(product_id,requested_at);
+ALTER TABLE availability_requests ADD COLUMN IF NOT EXISTS first_name varchar(60);
 
 -- New product rows only come into existence on
 -- successful commit. This invoker-security routine is not exposed as an HTTP action.

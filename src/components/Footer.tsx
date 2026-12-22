@@ -79,6 +79,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/shop?category=sweatshirts"
+                  className="hover:text-bubblegum transition-colors"
+                >
+                  🧥 Sweatshirts
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/shop?category=posters"
                   className="hover:text-bubblegum transition-colors"
                 >
@@ -185,7 +193,7 @@ export function Footer() {
               <input
                 type="email"
                 placeholder="your@email.com"
-                className="flex-1 px-3 py-2 rounded-full bg-white/10 border border-grape-light text-white placeholder-gray-400 text-sm focus:outline-none focus:border-bubblegum"
+                className="min-w-0 flex-1 px-3 py-2 rounded-full bg-white/10 border border-grape-light text-white placeholder-gray-400 text-sm focus:outline-none focus:border-bubblegum"
               />
               <button className="btn-fun bg-gradient-to-r from-bubblegum to-coral text-white px-4 py-2 rounded-full font-bold text-sm">
                 Join!

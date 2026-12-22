@@ -1,0 +1,167 @@
+[
+ {
+  "name": "Alcohol You Later Sweatshirt: Bar Glasses",
+  "slug": "alcohol-you-later-sweatshirt-bar-glasses",
+  "tagline": "I'll call you. Alcohol you.",
+  "description": "Three vintage-style bar glasses and a promise to catch up later.\n\nShown in pink, black, sand, gray.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/alcohol-you-later-sweatshirt-bar-glasses-1.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-bar-glasses-2.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-bar-glasses-3.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-bar-glasses-4.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-bar-glasses-5.jpg"
+  ]
+ },
+ {
+  "name": "Alcohol You Later Sweatshirt: Dancing Drink",
+  "slug": "alcohol-you-later-sweatshirt-dancing-drink",
+  "tagline": "This drink has plans.",
+  "description": "A happy little cocktail character, dancing off to see you later.\n\nShown in white with pink, red or green print, black, sand.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/alcohol-you-later-sweatshirt-dancing-drink-5.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-dancing-drink-2.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-dancing-drink-3.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-dancing-drink-1.jpg",
+   "/apparel/alcohol-you-later-sweatshirt-dancing-drink-4.jpg"
+  ]
+ },
+ {
+  "name": "Drink Happy Thoughts Sweatshirt: Coupes",
+  "slug": "drink-happy-thoughts-sweatshirt-coupes",
+  "tagline": "Bottoms up, chin up.",
+  "description": "Three cocktail glasses, a little sparkle and very good advice.\n\nShown in black, pink, sand, gray.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/drink-happy-thoughts-sweatshirt-coupes-1.jpg",
+   "/apparel/drink-happy-thoughts-sweatshirt-coupes-2.jpg",
+   "/apparel/drink-happy-thoughts-sweatshirt-coupes-3.jpg",
+   "/apparel/drink-happy-thoughts-sweatshirt-coupes-4.jpg"
+  ]
+ },
+ {
+  "name": "Drink Happy Thoughts Sweatshirt: Pinup",
+  "slug": "drink-happy-thoughts-sweatshirt-pinup",
+  "tagline": "Happy thoughts, served in a martini glass.",
+  "description": "A retro pinup lounging in her glass, printed in purple or pink.\n\nShown in white with purple or pink print.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/drink-happy-thoughts-sweatshirt-pinup-1.jpg",
+   "/apparel/drink-happy-thoughts-sweatshirt-pinup-2.jpg"
+  ]
+ },
+ {
+  "name": "That's Bananas Sweatshirt: The Bunch",
+  "slug": "thats-bananas-sweatshirt-the-bunch",
+  "tagline": "This is bananas. B-A-N-A-N-A-S.",
+  "description": "A simple hand-drawn bunch for anyone who goes bananas, often.\n\nShown in sand, pink, black, white, forest green.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/thats-bananas-sweatshirt-the-bunch-1.jpg",
+   "/apparel/thats-bananas-sweatshirt-the-bunch-2.jpg",
+   "/apparel/thats-bananas-sweatshirt-the-bunch-3.jpg",
+   "/apparel/thats-bananas-sweatshirt-the-bunch-4.jpg",
+   "/apparel/thats-bananas-sweatshirt-the-bunch-5.jpg",
+   "/apparel/thats-bananas-sweatshirt-the-bunch-6.jpg"
+  ]
+ },
+ {
+  "name": "That's Bananas Sweatshirt: With Stars",
+  "slug": "thats-bananas-sweatshirt-with-stars",
+  "tagline": "Bananas, with a little extra.",
+  "description": "The bunch gets stars and swirls. Still completely bananas.\n\nShown in black, forest green, pink, sand.\n\nThe more we smile, the more those around us do too.",
+  "price": "39.99",
+  "category": "sweatshirts",
+  "images": [
+   "/apparel/thats-bananas-sweatshirt-with-stars-1.jpg",
+   "/apparel/thats-bananas-sweatshirt-with-stars-2.jpg",
+   "/apparel/thats-bananas-sweatshirt-with-stars-3.jpg",
+   "/apparel/thats-bananas-sweatshirt-with-stars-4.jpg",
+   "/apparel/thats-bananas-sweatshirt-with-stars-5.jpg"
+  ]
+ },
+ {
+  "name": "Some People Find Me Cheesy Tee",
+  "slug": "some-people-find-me-cheesy-tee",
+  "tagline": "And they are correct.",
+  "description": "Mozzarella sticks with marinara, for the proudly cheesy.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/some-people-find-me-cheesy-tee-1.jpg"
+  ]
+ },
+ {
+  "name": "This Is How I Roll Tee",
+  "slug": "this-is-how-i-roll-tee",
+  "tagline": "Soy into it.",
+  "description": "A sushi lineup for the one who always says yes to another roll.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/this-is-how-i-roll-tee-1.jpg"
+  ]
+ },
+ {
+  "name": "Can I Get a Putt Putt Tee",
+  "slug": "can-i-get-a-putt-putt-tee",
+  "tagline": "Fore the mini golf champion.",
+  "description": "Crossed putters for the competitive one at every windmill hole.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/can-i-get-a-putt-putt-tee-1.jpg"
+  ]
+ },
+ {
+  "name": "Friend of Wine Tee",
+  "slug": "friend-of-wine-tee",
+  "tagline": "Any friend of wine is a friend of mine.",
+  "description": "Simple lettering for happy hour, shown in black and white.\n\nShown in white and black.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/friend-of-wine-tee-1.jpg",
+   "/apparel/friend-of-wine-tee-2.jpg"
+  ]
+ },
+ {
+  "name": "Stay Pawsitive Tee",
+  "slug": "stay-pawsitive-tee",
+  "tagline": "Less people, more cat.",
+  "description": "Two cat faces and a pep talk.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/stay-pawsitive-tee-1.jpg"
+  ]
+ },
+ {
+  "name": "Take Me Home Rocky Road Tee",
+  "slug": "take-me-home-rocky-road-tee",
+  "tagline": "To the freezer aisle where I belong.",
+  "description": "A scoop of rocky road and a country-road pun.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/take-me-home-rocky-road-tee-1.jpg"
+  ]
+ },
+ {
+  "name": "Sundae Funday Tee",
+  "slug": "sundae-funday-tee",
+  "tagline": "Sprinkle some joy on the weekend.",
+  "description": "A tall ice cream cone for the one with a serious sweet tooth.\n\nShown in white.\n\nThe more we smile, the more those around us do too.",
+  "price": "26.99",
+  "category": "t-shirts",
+  "images": [
+   "/apparel/sundae-funday-tee-1.jpg"
+  ]
+ }
+]

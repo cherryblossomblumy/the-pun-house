@@ -33,6 +33,24 @@ try {
       console.log("notify release: published " + result.rows[0].n + " cards");
     }
     await client.query("COMMIT");
+    // Apparel Notify me listings. Inserted once by slug, never overwritten.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    await client.query("INSERT INTO categories (name,slug,emoji,description) VALUES ('Sweatshirts','sweatshirts','🧥','Cozy puns to pull on.') ON CONFLICT (slug) DO NOTHING");
+    await client.query("UPDATE categories SET description='Cozy puns to pull on.' WHERE slug='sweatshirts' AND description='Cozy puns, coming soon.'");
+    let added = 0;
+    for (const item of JSON.parse(readFileSync(new URL("apparel.json", here), "utf8"))) {
+      const result = await client.query(
+        `INSERT INTO products (name,slug,tagline,description,price,image,images,category_id,featured,best_seller,stock_count,published,notify_only)
+         SELECT $1::varchar,$2::varchar,$3,$4,$5,$6,$7::jsonb,c.id,false,false,0,true,true FROM categories c
+         WHERE c.slug=$8 AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug=$2::varchar)`,
+        [item.name, item.slug, item.tagline, item.description, item.price, item.images[0], JSON.stringify(item.images), item.category]);
+      added += result.rowCount;
+    }
+    const live = await client.query("SELECT count(*)::int AS n FROM products WHERE published AND notify_only AND slug = ANY($1)", [JSON.parse(readFileSync(new URL("apparel.json", here), "utf8")).map((i) => i.slug)]);
+    if (live.rows[0].n !== 13) throw new Error("apparel listings incomplete: " + live.rows[0].n);
+    await client.query("COMMIT");
+    console.log("notify release: apparel added " + added);
   } else {
     throw new Error("unknown mode");
   }

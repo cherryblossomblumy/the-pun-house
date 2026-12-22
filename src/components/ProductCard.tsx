@@ -41,7 +41,7 @@ export function ProductCard({
     : 0;
 
   return (
-    <div className="product-card bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-transparent hover:border-bubblegum relative group">
+    <div className="product-card bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-transparent hover:border-bubblegum relative group h-full flex flex-col">
       {/* Badges */}
       <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
         {bestSeller && (
@@ -64,21 +64,21 @@ export function ProductCard({
 
       {/* Image */}
       <Link href={`/product/${slug}`}>
-        <div className="relative overflow-hidden">
+        <div className="relative overflow-hidden aspect-square">
           <img
             src={image}
             alt={name}
-            className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-500"
+            className="w-full aspect-square object-cover group-hover:scale-110 transition-transform duration-500"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
         </div>
       </Link>
 
       {/* Content */}
-      <div className="p-5">
+      <div className="p-5 flex flex-1 flex-col">
         <Link href={`/product/${slug}`}>
           <h3
-            className="font-bold text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight"
+            className="font-bold text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight line-clamp-2 sm:min-h-[2.5em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {name}
@@ -101,15 +101,22 @@ export function ProductCard({
           )}
         </div>
 
-        {/* Add to Cart Button */}
-        {notifyOnly ? <Link href={`/product/${slug}`} className="block text-center mt-4 bg-grape text-white font-bold py-3 rounded-2xl">Notify me</Link> :
-        <button
-          onClick={() => addToCart(id)}
-          disabled={isLoading}
-          className="btn-fun mt-4 w-full bg-gradient-to-r from-bubblegum to-grape text-white font-bold py-3 rounded-2xl shadow-lg text-sm disabled:opacity-50"
-        >
-          {isLoading ? "Adding..." : "🛒 Add to Cart"}
-        </button>}
+        {/* Card action: same size and position on every card */}
+        <div className="mt-auto pt-4">
+          {notifyOnly ? (
+            <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
+              🔔 Notify me
+            </Link>
+          ) : (
+            <button
+              onClick={() => addToCart(id)}
+              disabled={isLoading}
+              className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg disabled:opacity-50"
+            >
+              {isLoading ? "Adding..." : "🛒 Add to Cart"}
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

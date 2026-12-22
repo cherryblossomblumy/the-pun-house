@@ -116,5 +116,6 @@ export const availabilityRequests = pgTable("availability_requests", {
   id: serial("id").primaryKey(),
   productId: integer("product_id").references(() => products.id).notNull(),
   email: varchar("email",{length:254}).notNull(),
+  firstName: varchar("first_name",{length:60}),
   requestedAt: timestamp("requested_at").defaultNow().notNull(),
 },t=>[uniqueIndex("availability_requests_product_email").on(t.productId,t.email)]);

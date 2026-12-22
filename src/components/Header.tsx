@@ -26,7 +26,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-6">
             <Link
               href="/"
               className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
@@ -50,6 +50,12 @@ export function Header() {
               className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
             >
               👕 Shirts
+            </Link>
+            <Link
+              href="/shop?category=sweatshirts"
+              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
+            >
+              🧥 Sweatshirts
             </Link>
             <Link
               href="/shop?category=posters"
@@ -76,7 +82,7 @@ export function Header() {
             </Link>
 
             <button
-              className="md:hidden text-2xl"
+              className="lg:hidden text-2xl"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
             >
@@ -87,7 +93,7 @@ export function Header() {
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="md:hidden bg-white border-t-2 border-bubblegum-light px-4 py-4 space-y-3 animate-slide-up">
+          <div className="lg:hidden bg-white border-t-2 border-bubblegum-light px-4 py-4 space-y-3 animate-slide-up">
             <Link
               href="/"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
@@ -115,6 +121,13 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
             >
               👕 T-Shirts
+            </Link>
+            <Link
+              href="/shop?category=sweatshirts"
+              className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
+              onClick={() => setMenuOpen(false)}
+            >
+              🧥 Sweatshirts
             </Link>
             <Link
               href="/shop?category=posters"

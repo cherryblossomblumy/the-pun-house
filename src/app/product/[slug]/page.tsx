@@ -347,7 +347,7 @@ export default async function ProductPage({
                   <img
                     src={p.image}
                     alt={p.name}
-                    className="w-full h-48 object-cover"
+                    className="w-full aspect-square object-cover"
                   />
 
                   <div className="p-4">
