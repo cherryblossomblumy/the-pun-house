@@ -15,7 +15,7 @@ export default async function AvailabilityRequests({searchParams}:{searchParams:
     .from(availabilityRequests).innerJoin(products,eq(availabilityRequests.productId,products.id)).orderBy(desc(availabilityRequests.id)).limit(51).offset(rawPage*50);
   return <section className="mx-auto max-w-5xl p-5 md:p-10">
     <Link href="/admin" className="underline">Back to shop admin</Link>
-    <h1 className="mt-4 text-3xl font-bold">Availability requests</h1>
+    <h1 className="mt-4 text-3xl font-bold">Notify me signups</h1>
     <p className="mt-2">One request per item and email. These are not orders. No messages have been sent by this page.</p>
     <ul className="mt-5 grid gap-3">{rows.slice(0,50).map(row=><li key={row.id} className="rounded-xl border bg-white p-4"><strong>{row.product}</strong>{row.firstName&&<p>{row.firstName}</p>}<p className="break-all">{row.email}</p><time dateTime={row.date.toISOString()}>{new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short',timeZone:'America/New_York'}).format(row.date)} ET</time></li>)}</ul>
     {rows.length===0&&<p className="mt-5">No requests on this page.</p>}

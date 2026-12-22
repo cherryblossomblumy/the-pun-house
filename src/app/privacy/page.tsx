@@ -93,6 +93,8 @@ export default function PrivacyPage() {
         <section className="bg-white rounded-3xl p-6 md:p-8 border-2 border-grape/10">
           <h2 className="text-2xl font-bold mb-4">Availability Alerts</h2>
           <p className="text-gray-700 leading-7">If you request an availability alert, we store your email address, your first name if you give it, the item you selected, and the time of the request. We use the address only for that item’s availability alert, not for newsletters or marketing lists. To withdraw a request, use the contact details below.</p>
+          <p className="text-gray-700 leading-7 mt-3">If you sign up in the &quot;Get Punny Updates&quot; box, we store your email address and the time you signed up so we can send you Pun House news and deals. To be removed, use the contact details below.</p>
+          <p className="text-gray-700 leading-7 mt-3">If you send a message through our contact page, we store your name if you give it, your email address and your message so we can reply.</p>
         </section>
 
         <section className="bg-cream rounded-3xl p-6 md:p-8 border-2 border-grape/10">

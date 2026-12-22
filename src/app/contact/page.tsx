@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ContactForm } from "@/components/ContactForm";
 
 export const metadata = {
   title: "Contact Us | The Pun House",
@@ -25,6 +26,16 @@ export default function ContactPage() {
           We&apos;d love to hear from you.
         </p>
       </div>
+
+      <section className="bg-white rounded-3xl p-6 md:p-8 border-2 border-grape/10 mb-6">
+        <h2
+          className="text-2xl font-bold text-retro-dark mb-4"
+          style={{ fontFamily: "var(--font-display)" }}
+        >
+          Send Us A Message
+        </h2>
+        <ContactForm />
+      </section>
 
       <section className="bg-cream rounded-3xl p-6 md:p-8 border-2 border-grape/10 mb-6">
         <h2

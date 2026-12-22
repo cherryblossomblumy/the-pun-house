@@ -1,3 +1,4 @@
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import Link from "next/link";
 
 export function Footer() {
@@ -189,22 +190,14 @@ export function Footer() {
               Subscribe for new puns, deals, and bad jokes delivered right to
               your inbox! 📬
             </p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="min-w-0 flex-1 px-3 py-2 rounded-full bg-white/10 border border-grape-light text-white placeholder-gray-400 text-sm focus:outline-none focus:border-bubblegum"
-              />
-              <button className="btn-fun bg-gradient-to-r from-bubblegum to-coral text-white px-4 py-2 rounded-full font-bold text-sm">
-                Join!
-              </button>
-            </div>
+            <NewsletterSignup />
           </div>
         </div>
 
         <div className="border-t border-white/10 mt-10 pt-6 text-center text-gray-400 text-sm">
           <p>© 2026 The Pun House. All puns reserved. 🤓</p>
           <p className="mt-1">Made with 💖 and way too many dad jokes.</p>
+          <p className="mt-2"><Link href="/admin" prefetch={false} className="underline">Shop admin</Link></p>
         </div>
       </div>
     </footer>

@@ -26,6 +26,19 @@ CREATE TABLE IF NOT EXISTS availability_requests (
 );
 CREATE INDEX IF NOT EXISTS availability_requests_product_time ON availability_requests(product_id,requested_at);
 ALTER TABLE availability_requests ADD COLUMN IF NOT EXISTS first_name varchar(60);
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id serial PRIMARY KEY,
+  name varchar(80),
+  email varchar(254) NOT NULL,
+  message varchar(3000) NOT NULL,
+  emailed boolean NOT NULL DEFAULT false,
+  received_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC')
+);
+CREATE TABLE IF NOT EXISTS newsletter_signups (
+  id serial PRIMARY KEY,
+  email varchar(254) NOT NULL UNIQUE,
+  signed_up_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC')
+);
 
 -- New product rows only come into existence on
 -- successful commit. This invoker-security routine is not exposed as an HTTP action.
