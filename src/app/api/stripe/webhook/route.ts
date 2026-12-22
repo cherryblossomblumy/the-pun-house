@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Resend } from "resend";
 import { db } from "@/db";
 import { cartItems, orderItems, orders, products } from "@/db/schema";
-import { eq, and, gte, sql } from "drizzle-orm";
+import { eq, and, inArray, sql } from "drizzle-orm";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const webhookSecretValue = process.env.STRIPE_WEBHOOK_SECRET;
@@ -97,36 +97,56 @@ export async function POST(request: NextRequest) {
         return { alreadyProcessed: true };
       }
 
-      const items = await tx
-        .select({
-          productId: cartItems.productId,
-          quantity: cartItems.quantity,
-          name: products.name,
-          price: products.price,
-          image: products.image,
-          stockCount: products.stockCount,
-        })
-        .from(cartItems)
-        .innerJoin(products, eq(cartItems.productId, products.id))
-        .where(eq(cartItems.sessionId, sessionId));
+      const charged = (session.metadata?.items ?? "")
+        .split(",")
+        .filter(Boolean)
+        .map((entry) => {
+          const [productId, quantity, cents] = entry.split(":").map(Number);
+          return { productId, quantity, price: (cents / 100).toFixed(2) };
+        });
 
-      if (items.length === 0) {
-        throw new Error("Cart is empty when processing paid order.");
+      // Sessions opened before the snapshot existed fall back to the cart.
+      const lines = charged.length
+        ? charged
+        : await tx
+            .select({
+              productId: cartItems.productId,
+              quantity: cartItems.quantity,
+              price: products.price,
+            })
+            .from(cartItems)
+            .innerJoin(products, eq(cartItems.productId, products.id))
+            .where(eq(cartItems.sessionId, sessionId));
+
+      if (lines.length === 0) {
+        throw new Error("No items found for paid order.");
       }
 
-      for (const item of items) {
-        if (item.quantity > item.stockCount) {
-          throw new Error(`Insufficient stock for ${item.name}.`);
+      const details = await tx
+        .select({ id: products.id, name: products.name, image: products.image })
+        .from(products)
+        .where(inArray(products.id, lines.map((line) => line.productId)));
+
+      const items = lines.map((line) => {
+        const product = details.find((row) => row.id === line.productId);
+        if (!product) {
+          throw new Error(`Paid product ${line.productId} no longer exists.`);
         }
-      }
+        return { ...line, price: String(line.price), name: product.name, image: product.image };
+      });
 
       const subtotal = items.reduce(
         (sum, item) => sum + Number(item.price) * item.quantity,
         0
       );
 
-      const shipping = subtotal >= 35 ? 0 : 4.99;
-      const total = subtotal + shipping;
+      // Record what Stripe actually charged.
+      const total =
+        session.amount_total != null
+          ? session.amount_total / 100
+          : subtotal + (subtotal >= 35 ? 0 : 4.99);
+      const tax = (session.total_details?.amount_tax ?? 0) / 100;
+      const shipping = Math.max(0, total - subtotal - tax);
 
       const paymentIntentId =
         typeof session.payment_intent === "string"
@@ -175,27 +195,22 @@ export async function POST(request: NextRequest) {
           image: item.image,
         });
 
-        const updated = await tx
+        await tx
           .update(products)
           .set({
-            stockCount: sql`${products.stockCount} - ${item.quantity}`,
+            stockCount: sql`greatest(${products.stockCount} - ${item.quantity}, 0)`,
           })
-          .where(
-            and(
-              eq(products.id, item.productId),
-              gte(products.stockCount, item.quantity)
-            )
-          )
-          .returning({ id: products.id });
-
-        if (updated.length === 0) {
-          throw new Error(`Could not update stock for ${item.name}.`);
-        }
+          .where(eq(products.id, item.productId));
       }
 
       await tx
         .delete(cartItems)
-        .where(eq(cartItems.sessionId, sessionId));
+        .where(
+          and(
+            eq(cartItems.sessionId, sessionId),
+            inArray(cartItems.productId, items.map((item) => item.productId))
+          )
+        );
 
       return {
   alreadyProcessed: false,

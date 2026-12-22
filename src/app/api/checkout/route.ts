@@ -107,6 +107,19 @@ if (!siteUrl) {
   );
 }
 
+    // Snapshot of exactly what is being charged (productId:quantity:cents), so the
+    // order is built from this and not from a cart that can change mid-payment.
+    const charged = items
+      .map((item) => `${item.productId}:${item.quantity}:${Math.round(Number(item.price) * 100)}`)
+      .join(",");
+
+    if (charged.length > 500) {
+      return NextResponse.json(
+        { error: "Please check out with fewer different items at once." },
+        { status: 400 }
+      );
+    }
+
     const checkoutSession = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
@@ -118,6 +131,7 @@ if (!siteUrl) {
       },
       metadata: {
         sessionId,
+        items: charged,
       },
       success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/cart`,
