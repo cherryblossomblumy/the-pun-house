@@ -131,7 +131,7 @@ export async function POST(request: NextRequest) {
       }
 
       const details = await tx
-        .select({ id: products.id, name: products.name, image: products.image })
+        .select({ id: products.id, name: products.name, image: products.image, options: products.options })
         .from(products)
         .where(inArray(products.id, lines.map((line) => line.productId)));
 
@@ -140,7 +140,8 @@ export async function POST(request: NextRequest) {
         if (!product) {
           throw new Error(`Paid product ${line.productId} no longer exists.`);
         }
-        return { ...line, price: String(line.price), name: product.name, image: product.image };
+        const image = product.options?.colors.find((c) => c.name === line.color)?.image ?? product.image;
+        return { ...line, price: String(line.price), name: product.name, image };
       });
 
       const subtotal = items.reduce(

@@ -40,7 +40,12 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     items: items
       .filter((item) => resolveChoice(item.options, item.size, item.color))
-      .map(({ options, ...item }) => ({ ...item, price: unitPrice(item.price, options, item.size).toFixed(2) })),
+      .map(({ options, ...item }) => ({
+        ...item,
+        price: unitPrice(item.price, options, item.size).toFixed(2),
+        // Show the photo of the color they picked.
+        image: options?.colors.find((c) => c.name === item.color)?.image ?? item.image,
+      })),
   });
 }
 

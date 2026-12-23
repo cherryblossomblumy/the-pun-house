@@ -321,11 +321,11 @@ export default async function HomePage() {
       {/* Fun CTA Banner */}
       <section className="bg-gradient-to-r from-sunshine via-coral to-bubblegum py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="hidden md:block absolute top-5 left-10 text-8xl rotate-12">
+          <div className="hidden xl:block absolute top-5 left-10 text-8xl rotate-12">
             🎈
           </div>
 
-          <div className="hidden md:block absolute bottom-5 right-10 text-8xl -rotate-12">
+          <div className="hidden xl:block absolute bottom-5 right-10 text-8xl -rotate-12">
             🎉
           </div>
         </div>
