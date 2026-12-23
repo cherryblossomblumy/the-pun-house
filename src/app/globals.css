@@ -216,3 +216,13 @@
 .rainbow-text.rainbow-bright {
   background-image: linear-gradient(90deg, #ff9ec4, #ffd93d, #8fe39a, #7fd8ff, #ff9ec4);
 }
+
+/* Homepage moving rows: two identical halves, so -50% loops without a jump. */
+@keyframes slide-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; animation: slide-left 55s linear infinite; }
+.marquee-photos { animation-duration: 45s; }
+@media (hover: hover) { .marquee-track:hover { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation-duration: 180s; } }

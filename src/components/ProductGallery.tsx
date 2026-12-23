@@ -30,13 +30,13 @@ export function ProductGallery({
       </div>
 
       {galleryImages.length > 1 && (
-        <div className="flex gap-3 mt-4 overflow-x-auto pb-2">
+        <div className="grid grid-cols-5 gap-2 sm:gap-3 mt-4 p-1">
           {galleryImages.map((image, index) => (
             <button
               key={image}
               type="button"
               onClick={() => setSelectedImage(index)}
-              className={`flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
+              className={`w-full max-w-20 aspect-square rounded-xl overflow-hidden border-2 transition-all ${
                 selectedImage === index
                   ? "border-bubblegum scale-105"
                   : "border-gray-200 hover:border-bubblegum/50"

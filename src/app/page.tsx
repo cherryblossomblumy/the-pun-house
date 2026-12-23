@@ -42,10 +42,36 @@ async function getCategories() {
 }
 
 
+const punLines = [
+  "🌮 Taco 'Bout Awesome",
+  "🐝 Un-bee-lievable",
+  "🥑 Avo Great Day",
+  "🦥 Sloth Your Birthday",
+  "🐱 Space Cat-det",
+  "🍩 Donut Worry",
+  "🏄 Surf's Pup",
+  "☕ Espresso Yourself",
+];
+
+// Up to 12 published photos, taking turns between categories so cards and apparel mix.
+async function getSlides() {
+  const rows = await db
+    .select({ slug: products.slug, name: products.name, image: products.image, categoryId: products.categoryId })
+    .from(products)
+    .where(eq(products.published, true))
+    .orderBy(products.id);
+  const groups = Object.values(Object.groupBy(rows, (r) => String(r.categoryId))).map((g) => g ?? []);
+  const mixed = [];
+  for (let i = 0; mixed.length < 12 && groups.some((g) => i < g.length); i++)
+    for (const g of groups) if (g[i] && mixed.length < 12) mixed.push(g[i]);
+  return mixed;
+}
+
 export default async function HomePage() {
-  const [featuredProducts, allCategories] = await Promise.all([
+  const [featuredProducts, allCategories, slides] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
+    getSlides(),
   ]);
 
   return (
@@ -69,16 +95,16 @@ export default async function HomePage() {
           <div className="absolute top-20 right-16 text-4xl animate-float stagger-2 opacity-60">
             🐝
           </div>
-          <div className="absolute bottom-20 left-20 text-4xl animate-float stagger-3 opacity-60">
+          <div className="hidden md:block absolute bottom-20 left-20 text-4xl animate-float stagger-3 opacity-60">
             🥑
           </div>
-          <div className="absolute bottom-10 right-10 text-5xl animate-float stagger-4 opacity-60">
+          <div className="hidden md:block absolute bottom-10 right-10 text-5xl animate-float stagger-4 opacity-60">
             🦕
           </div>
-          <div className="absolute top-32 left-1/4 text-3xl animate-float stagger-5 opacity-50">
+          <div className="hidden md:block absolute top-32 left-1/4 text-3xl animate-float stagger-5 opacity-50">
             ⭐
           </div>
-          <div className="absolute bottom-32 right-1/4 text-3xl animate-float stagger-1 opacity-50">
+          <div className="hidden md:block absolute bottom-32 right-1/4 text-3xl animate-float stagger-1 opacity-50">
             🌈
           </div>
 
@@ -125,30 +151,36 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {/* Scrolling banner */}
-          <div className="mt-12 overflow-hidden">
-            <div className="flex animate-[slide-left_20s_linear_infinite] whitespace-nowrap">
-              {[
-                "🌮 Taco 'Bout Awesome",
-                "🐝 Un-bee-lievable",
-                "🥑 Avo Great Day",
-                "🦥 Sloth Your Birthday",
-                "🐱 Space Cat-det",
-                "🍩 Donut Worry",
-                "🏄 Surf's Pup",
-                "☕ Espresso Yourself",
-                "🌮 Taco 'Bout Awesome",
-                "🐝 Un-bee-lievable",
-              ].map((text, i) => (
-                <span
-                  key={i}
-                  className="inline-block mx-6 text-white font-semibold text-lg"
-                >
-                  {text} •
+        </div>
+      </section>
+
+      {/* Moving pun banner */}
+      <div className="overflow-hidden bg-sunshine text-retro-dark py-3">
+        <div className="marquee-track">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+              {[...punLines, ...punLines].map((text, i) => (
+                <span key={i} className="whitespace-nowrap px-4 font-bold text-lg" style={{ fontFamily: "var(--font-display)" }}>
+                  {text} <span aria-hidden="true" className="pl-6">•</span>
                 </span>
               ))}
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Sliding product photos */}
+      <section className="overflow-hidden py-5" aria-label="A peek at the shop">
+        <div className="marquee-track marquee-photos">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1}>
+              {slides.map((item) => (
+                <Link key={item.slug} href={`/product/${item.slug}`} tabIndex={half === 1 ? -1 : undefined} className="block shrink-0">
+                  <img src={item.image} alt={item.name} width={220} height={220} className="h-40 w-40 md:h-56 md:w-56 rounded-2xl object-cover shadow-md" />
+                </Link>
+              ))}
+            </div>
+          ))}
         </div>
       </section>
 
