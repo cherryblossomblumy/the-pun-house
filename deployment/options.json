@@ -532,10 +532,6 @@
    {
     "name": "White",
     "image": "/images/ny-state-of-mind-tee.png"
-   },
-   {
-    "name": "Black",
-    "image": "/apparel/colors/ny-black.jpg"
    }
   ]
  },
@@ -574,10 +570,6 @@
    {
     "name": "White with blue print",
     "image": "/apparel/colors/va-white-blue.jpg"
-   },
-   {
-    "name": "Black with white print",
-    "image": "/apparel/colors/va-black-white.jpg"
    }
   ]
  }

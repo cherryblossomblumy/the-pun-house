@@ -75,13 +75,13 @@ export function ProductCard({
       <div className="p-3 sm:p-5 flex flex-1 flex-col">
         <Link href={`/product/${slug}`}>
           <h3
-            className="font-bold text-sm sm:text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight line-clamp-2 sm:min-h-[2.5em]"
+            className="font-bold text-sm sm:text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight sm:min-h-[2.5em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {name}
           </h3>
         </Link>
-        <p className="hidden sm:block text-sm text-gray-500 mt-1 line-clamp-1">{tagline}</p>
+        {tagline && tagline.length <= 80 && <p className="hidden sm:block text-sm text-gray-500 mt-1">{tagline}</p>}
 
         {/* Price */}
         <div className="flex items-center gap-2 mt-2 sm:mt-3">

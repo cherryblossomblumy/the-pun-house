@@ -139,7 +139,7 @@ export default function CartPage() {
               />
               <div className="flex-1 min-w-0 basis-[calc(100%-6rem)] sm:basis-0">
                 <h3
-                  className="font-bold text-retro-dark text-base sm:text-lg leading-tight sm:truncate"
+                  className="font-bold text-retro-dark text-base sm:text-lg leading-tight"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {item.name}

@@ -37,11 +37,11 @@ export function CardFivePack({ cards }: { cards: Card[] }) {
           {cards.map((card) => {
             const on = picked.includes(card.id);
             return (
-              <li key={card.id} className="w-32 sm:w-40 shrink-0 snap-start">
+              <li key={card.id} className="flex w-32 sm:w-40 shrink-0 snap-start">
                 <button type="button" aria-pressed={on} onClick={() => toggle(card.id)} disabled={!on && picked.length === 5}
-                  className={`relative block w-full overflow-hidden rounded-2xl border-4 bg-white text-left shadow-md disabled:opacity-50 ${on ? "border-grape" : "border-transparent"}`}>
+                  className={`relative flex w-full flex-col justify-start overflow-hidden rounded-2xl border-4 bg-white text-left shadow-md disabled:opacity-50 ${on ? "border-grape" : "border-transparent"}`}>
                   <img src={card.image} alt="" className="aspect-square w-full object-cover" />
-                  <span className="block h-12 px-2 py-2"><span className="line-clamp-2 text-xs font-bold leading-4 text-retro-dark">{card.name}</span></span>
+                  <span className="block px-2 py-2"><span className="block text-xs font-bold leading-4 text-retro-dark">{card.name}</span></span>
                   {on && <span aria-hidden="true" className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-grape text-sm font-bold text-white">✓</span>}
                 </button>
               </li>
