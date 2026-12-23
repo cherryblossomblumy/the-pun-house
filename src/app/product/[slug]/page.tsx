@@ -9,6 +9,7 @@ import { BuyOptions } from "@/components/BuyOptions";
 import { hasOptions } from "@/lib/options";
 import { reviewsFor } from "@/lib/reviews";
 import { Reviews } from "@/components/Reviews";
+import { absoluteUrl, inStock } from "@/lib/pinterest";
 import { ProductGallery } from "@/components/ProductGallery";
 
 export const dynamic = "force-dynamic";
@@ -56,7 +57,6 @@ export async function generateMetadata({
       description: product.description.slice(0, 160),
       url: `https://thepunhouse.com/product/${slug}`,
       siteName: "The Pun House",
-      type: "website",
       images: [
         {
           url: product.image,
@@ -129,7 +129,7 @@ export default async function ProductPage({
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: productImages,
+    image: productImages.map(absoluteUrl),
     sku: String(product.id),
     brand: {
       "@type": "Brand",
@@ -142,7 +142,7 @@ export default async function ProductPage({
       priceCurrency: "USD",
       price: parseFloat(product.price).toFixed(2),
       availability:
-        product.stockCount > 0 && !product.notifyOnly
+        inStock(product)
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
@@ -179,6 +179,11 @@ export default async function ProductPage({
 
   return (
     <div>
+      <meta property="og:type" content="product" />
+      <meta property="product:price:amount" content={productSchema.offers.price} />
+      <meta property="product:price:currency" content="USD" />
+      <meta property="og:availability" content={inStock(product) ? "instock" : "out of stock"} />
+      <meta property="product:brand" content="The Pun House" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

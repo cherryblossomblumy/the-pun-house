@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { PINTEREST_DOMAIN_VERIFY } from "@/lib/pinterest";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CartProvider } from "@/components/CartProvider";
@@ -9,6 +10,9 @@ import { CookieConsent } from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thepunhouse.com"),
+  verification: PINTEREST_DOMAIN_VERIFY
+    ? { other: { "p:domain_verify": PINTEREST_DOMAIN_VERIFY } }
+    : undefined,
   openGraph: {
     siteName: "The Pun House",
     type: "website",
