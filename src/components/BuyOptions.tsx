@@ -4,7 +4,8 @@ import { useState } from "react";
 import { AddToCartButton } from "./AddToCartButton";
 import { unitPrice, type ProductOptions } from "@/lib/options";
 
-export function BuyOptions({ productId, price, options }: { productId: number; price: string; options: ProductOptions }) {
+// comingSoon: choices can be browsed, nothing can be added to the cart.
+export function BuyOptions({ productId, price, options, comingSoon }: { productId: number; price: string; options: ProductOptions; comingSoon?: boolean }) {
   const [size, setSize] = useState(options.sizes.length === 1 ? options.sizes[0].name : "");
   const [color, setColor] = useState(options.colors.length === 1 ? options.colors[0].name : "");
   const missing = [options.colors.length && !color ? "color" : "", options.sizes.length && !size ? "size" : ""].filter(Boolean);
@@ -51,10 +52,12 @@ export function BuyOptions({ productId, price, options }: { productId: number; p
         ${unitPrice(price, options, size).toFixed(2)}
       </p>
 
+      {!comingSoon && <>
       <AddToCartButton productId={productId} size={size} color={color} blocked={missing.length ? `Pick a ${missing.join(" and ")}` : ""} />
       <p className="text-sm text-gray-600">
         Made to order, so please double-check your size. We can&apos;t take returns for a wrong selection. <a href="/returns" className="underline">Returns &amp; exchanges</a>
       </p>
+      </>}
     </div>
   );
 }

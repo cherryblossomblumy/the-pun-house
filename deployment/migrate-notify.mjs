@@ -60,7 +60,7 @@ try {
       console.log("notify release: tees held " + held.rowCount);
     }
     await client.query("COMMIT");
-    // Apparel gets its size and color choices and can be bought. Runs once, so later admin edits stick.
+    // Apparel gets its size and color choices and stays on Notify me until Stripe is live. Runs once, so later admin edits stick.
     await client.query("BEGIN");
     await client.query("SELECT pg_advisory_xact_lock(19062245)");
     const sell = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('apparel-options-2026-12-23','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
@@ -72,10 +72,10 @@ try {
         // Color photos that aren't in the gallery yet are added to it.
         const images = row.images?.length ? [...row.images] : [row.image];
         for (const color of options.colors) if (color.image && !images.includes(color.image)) images.push(color.image);
-        opened += (await client.query("UPDATE products SET options=$2::jsonb, images=$3::jsonb, notify_only=false, stock_count=GREATEST(stock_count,100) WHERE slug=$1",
+        opened += (await client.query("UPDATE products SET options=$2::jsonb, images=$3::jsonb WHERE slug=$1",
           [slug, JSON.stringify(options), JSON.stringify(images)])).rowCount;
       }
-      console.log("notify release: apparel open for orders " + opened);
+      console.log("notify release: apparel choices added " + opened);
     }
     await client.query("COMMIT");
     // More of her Valentine's cards, as Notify me. Inserted once; never overwritten or brought back after a delete.

@@ -249,7 +249,7 @@ export default async function ProductPage({
             </p>
 
             {/* Price (apparel with choices shows it beside the size picker) */}
-            {(product.notifyOnly || !hasOptions(product.options)) && <div className="flex items-center gap-3 mb-6">
+            {!hasOptions(product.options) && <div className="flex items-center gap-3 mb-6">
               <span
                 className="text-4xl font-bold text-grape"
                 style={{ fontFamily: "var(--font-display)" }}
@@ -277,6 +277,7 @@ export default async function ProductPage({
             </div>}
 
             {product.notifyOnly ? <div className="space-y-3 mb-6">
+              {hasOptions(product.options) && <BuyOptions productId={product.id} price={product.price} options={product.options} comingSoon />}
               <p className="font-bold text-grape">Coming soon</p>
               <NotifyMe slug={slug} />
             </div> : <>
