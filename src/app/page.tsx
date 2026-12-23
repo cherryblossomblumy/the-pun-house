@@ -102,7 +102,7 @@ export default async function HomePage() {
             </p>
 
             <p className="text-lg md:text-xl font-semibold text-white max-w-xl mx-auto mb-8">
-              Greeting cards, t-shirts and sweatshirts, all
+              Greeting cards, t-shirts, sweatshirts and gifts, all
               hilariously punny and guaranteed to make you smile!
             </p>
 
