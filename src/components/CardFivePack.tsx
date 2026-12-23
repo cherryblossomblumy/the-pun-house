@@ -41,7 +41,7 @@ export function CardFivePack({ cards }: { cards: Card[] }) {
                 <button type="button" aria-pressed={on} onClick={() => toggle(card.id)} disabled={!on && picked.length === 5}
                   className={`relative block w-full overflow-hidden rounded-2xl border-4 bg-white text-left shadow-md disabled:opacity-50 ${on ? "border-grape" : "border-transparent"}`}>
                   <img src={card.image} alt="" className="aspect-square w-full object-cover" />
-                  <span className="block px-2 py-2 text-xs font-bold leading-tight text-retro-dark line-clamp-2 h-12">{card.name}</span>
+                  <span className="block h-12 px-2 py-2"><span className="line-clamp-2 text-xs font-bold leading-4 text-retro-dark">{card.name}</span></span>
                   {on && <span aria-hidden="true" className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-grape text-sm font-bold text-white">✓</span>}
                 </button>
               </li>
