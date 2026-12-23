@@ -58,7 +58,7 @@ export default async function HomePage() {
             alt=""
             className="w-full h-full object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-bubblegum/80 via-grape/60 to-sky/80" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#a3245f]/90 via-[#4c1d95]/90 to-[#1e4f8f]/90" />
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-32 text-center text-white">
@@ -92,16 +92,16 @@ export default async function HomePage() {
               style={{ fontFamily: "var(--font-display)" }}
             >
               Welcome to{" "}
-              <span className="rainbow-text drop-shadow-lg">
+              <span className="rainbow-text rainbow-bright drop-shadow-lg">
                 The Pun House!
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl font-semibold mb-2 text-white/90 max-w-2xl mx-auto">
+            <p className="text-xl md:text-2xl font-semibold mb-2 text-white max-w-2xl mx-auto">
               Puns So Good, They Hurt 💫
             </p>
 
-            <p className="text-lg md:text-xl text-white/80 max-w-xl mx-auto mb-8">
+            <p className="text-lg md:text-xl font-semibold text-white max-w-xl mx-auto mb-8">
               Greeting cards, t-shirts and sweatshirts, all
               hilariously punny and guaranteed to make you smile!
             </p>
@@ -142,7 +142,7 @@ export default async function HomePage() {
               ].map((text, i) => (
                 <span
                   key={i}
-                  className="inline-block mx-6 text-white/70 font-semibold text-lg"
+                  className="inline-block mx-6 text-white font-semibold text-lg"
                 >
                   {text} •
                 </span>

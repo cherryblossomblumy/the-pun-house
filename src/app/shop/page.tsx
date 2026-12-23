@@ -67,7 +67,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="bg-gradient-to-r from-grape via-bubblegum to-sky py-12 md:py-16 text-white text-center relative overflow-hidden">
+      <section className="bg-gradient-to-r from-[#4c1d95] via-[#a3245f] to-[#1e4f8f] py-12 md:py-16 text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <div className="absolute top-5 left-10 text-6xl animate-float">
             🛍️
@@ -87,7 +87,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               : "🛍️ Shop All Puns"}
           </h1>
 
-          <p className="text-lg text-white/80">
+          <p className="text-lg font-semibold text-white">
             {currentCategory
               ? currentCategory.description
               : "Browse our entire collection of pun-tastic goodies!"}

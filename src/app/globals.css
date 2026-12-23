@@ -211,3 +211,8 @@
 .btn-fun:active {
   transform: scale(0.95);
 }
+
+/* Hero sits on deep purple, so its rainbow skips the purple stop. */
+.rainbow-text.rainbow-bright {
+  background-image: linear-gradient(90deg, #ff9ec4, #ffd93d, #8fe39a, #7fd8ff, #ff9ec4);
+}

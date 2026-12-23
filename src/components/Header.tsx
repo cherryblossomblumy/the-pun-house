@@ -66,7 +66,11 @@ export function Header() {
               aria-label={totalItems ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"}
               className="relative btn-fun bg-gradient-to-r from-bubblegum to-grape text-white px-3 sm:px-4 py-2 min-h-11 rounded-full font-bold text-lg shadow-lg flex shrink-0 items-center gap-2 whitespace-nowrap"
             >
-              <span aria-hidden="true">🛒</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21.5 8H6" />
+                <circle cx="10" cy="20.5" r="1.4" />
+                <circle cx="17.5" cy="20.5" r="1.4" />
+              </svg>
               <span className="hidden sm:inline">Cart</span>
               {totalItems > 0 && (
                 <span aria-hidden="true" className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-sunshine px-1.5 text-xs font-bold tabular-nums text-retro-dark">
