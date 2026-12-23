@@ -1,10 +1,10 @@
 import { db } from "@/db";
 import { products, categories } from "@/db/schema";
 import { eq } from "drizzle-orm";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { ProductCard } from "@/components/ProductCard";
 import { CardFivePack } from "@/components/CardFivePack";
+import { ShopFilters } from "@/components/ShopFilters";
 import { occasions } from "@/lib/occasions";
 import { buyableCards } from "@/lib/cards";
 import { hasOptions } from "@/lib/options";
@@ -74,12 +74,18 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
     .innerJoin(categories, eq(products.categoryId, categories.id))
     .where(eq(products.published, true));
 
-  const filteredProducts = occasion
+  const occasionProducts = occasion
     ? occasion.slugs.flatMap((slug) => allProducts.filter((p) => p.slug === slug))
-    : categorySlug
-      ? allProducts.filter((p) => p.categorySlug === categorySlug)
-      : allProducts;
-  const cards = occasion || categorySlug === "greeting-cards" ? await buyableCards() : [];
+    : allProducts;
+  const filteredProducts = categorySlug
+    ? occasionProducts.filter((p) => p.categorySlug === categorySlug)
+    : occasionProducts;
+  const showCards = categorySlug ? categorySlug === "greeting-cards" : Boolean(occasion);
+  const cards = showCards ? await buyableCards() : [];
+
+  const combos = occasions.flatMap((o) =>
+    [...new Set(allProducts.filter((p) => o.slugs.includes(p.slug)).map((p) => p.categorySlug))].map((c) => `${o.key}|${c}`)
+  );
 
   const currentCategory = categorySlug
     ? allCategories.find((c) => c.slug === categorySlug)
@@ -121,43 +127,16 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 py-10">
-        {/* Occasion Filter */}
-        <nav aria-label="Shop by occasion" className="flex flex-wrap justify-center gap-2 mb-4">
-          {occasions.map((o) => (
-            <Link key={o.key} href={`/shop?occasion=${o.key}`} aria-current={occasion?.key === o.key ? "page" : undefined}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold ${occasion?.key === o.key ? "bg-grape text-white" : "bg-grape/10 text-retro-dark"}`}>
-              {o.emoji} {o.name}
-            </Link>
-          ))}
-        </nav>
-
-        {/* Category Filter */}
-        <div className="flex flex-wrap gap-3 mb-8 justify-center">
-          <Link
-            href="/shop"
-            className={`btn-fun px-5 py-2.5 rounded-full font-bold text-sm shadow-md transition-all ${
-              !categorySlug && !occasion
-                ? "bg-gradient-to-r from-bubblegum to-grape text-white"
-                : "bg-white text-retro-dark border-2 border-gray-200 hover:border-bubblegum"
-            }`}
-          >
-            🌟 All
-          </Link>
-
-          {allCategories.filter((cat) => allProducts.some((p) => p.categorySlug === cat.slug)).map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/shop?category=${cat.slug}`}
-              className={`btn-fun px-5 py-2.5 rounded-full font-bold text-sm shadow-md transition-all ${
-                categorySlug === cat.slug
-                  ? "bg-gradient-to-r from-bubblegum to-grape text-white"
-                  : "bg-white text-retro-dark border-2 border-gray-200 hover:border-bubblegum"
-              }`}
-            >
-              {cat.emoji} {cat.name}
-            </Link>
-          ))}
-        </div>
+        <ShopFilters
+          key={`${occasion?.key ?? ""}|${categorySlug ?? ""}`}
+          occasion={occasion?.key ?? ""}
+          category={currentCategory?.slug ?? ""}
+          occasions={occasions.map((o) => ({ value: o.key, label: `${o.emoji} ${o.name}` }))}
+          categories={allCategories
+            .filter((cat) => allProducts.some((p) => p.categorySlug === cat.slug))
+            .map((cat) => ({ value: cat.slug, label: `${cat.emoji} ${cat.name}` }))}
+          combos={combos}
+        />
 
         {/* Results count */}
         <p className="text-gray-500 mb-6 text-center">
