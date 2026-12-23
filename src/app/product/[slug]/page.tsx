@@ -193,23 +193,23 @@ export default async function ProductPage({
 
       {/* Breadcrumbs */}
       <div className="max-w-7xl mx-auto px-4 py-4">
-        <nav className="flex items-center gap-2 text-sm text-gray-500">
-          <Link href="/" className="hover:text-bubblegum">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
+          <Link href="/" className="whitespace-nowrap hover:text-bubblegum">
             Home
           </Link>
           <span>›</span>
-          <Link href="/shop" className="hover:text-bubblegum">
+          <Link href="/shop" className="whitespace-nowrap hover:text-bubblegum">
             Shop
           </Link>
           <span>›</span>
           <Link
             href={`/shop?category=${product.categorySlug}`}
-            className="hover:text-bubblegum"
+            className="whitespace-nowrap hover:text-bubblegum"
           >
             {product.categoryEmoji} {product.categoryName}
           </Link>
           <span>›</span>
-          <span className="text-retro-dark font-semibold">
+          <span className="min-w-0 text-retro-dark font-semibold">
             {product.name}
           </span>
         </nav>
@@ -244,9 +244,10 @@ export default async function ProductPage({
               {product.name}
             </h1>
 
-            <p className="text-lg text-gray-500 mb-4">
+            {/* Some older taglines are the description cut off mid-sentence; those stay hidden. */}
+            {product.tagline && product.tagline.length <= 80 && <p className="text-lg text-gray-500 mb-4">
               {product.tagline}
-            </p>
+            </p>}
 
             {/* Price (apparel with choices shows it beside the size picker) */}
             {!hasOptions(product.options) && <div className="flex items-center gap-3 mb-6">
@@ -314,14 +315,14 @@ export default async function ProductPage({
             </div>
 
             {/* Perks */}
-            <div className="grid grid-cols-2 gap-3 mt-6">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
               {[
                 { emoji: "🚚", text: "Free shipping $35+" },
                 { emoji: "📦", text: "Ships in 2–4 business days" },
               ].map((perk, i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-2 text-sm text-gray-600"
+                  className="flex items-center gap-2 whitespace-nowrap text-sm text-gray-600"
                 >
                   <span>{perk.emoji}</span>
                   <span>{perk.text}</span>
@@ -365,9 +366,9 @@ export default async function ProductPage({
                       {p.name}
                     </h3>
 
-                    <p className="text-sm text-gray-500">
+                    {p.tagline && p.tagline.length <= 80 && <p className="text-sm text-gray-500">
                       {p.tagline}
-                    </p>
+                    </p>}
 
                     <span className="text-grape font-bold text-lg mt-2 block">
                       ${parseFloat(p.price).toFixed(2)}
