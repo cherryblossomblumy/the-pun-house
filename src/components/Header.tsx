@@ -57,12 +57,6 @@ export function Header() {
             >
               🧥 Sweatshirts
             </Link>
-            <Link
-              href="/shop?category=posters"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              🖼️ Posters
-            </Link>
           </nav>
 
           {/* Cart + Mobile Menu */}
@@ -128,27 +122,6 @@ export function Header() {
               onClick={() => setMenuOpen(false)}
             >
               🧥 Sweatshirts
-            </Link>
-            <Link
-              href="/shop?category=posters"
-              className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
-              onClick={() => setMenuOpen(false)}
-            >
-              🖼️ Posters
-            </Link>
-            <Link
-              href="/shop?category=mugs"
-              className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
-              onClick={() => setMenuOpen(false)}
-            >
-              ☕ Mugs
-            </Link>
-            <Link
-              href="/shop?category=stickers"
-              className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
-              onClick={() => setMenuOpen(false)}
-            >
-              ✨ Stickers
             </Link>
           </div>
         )}

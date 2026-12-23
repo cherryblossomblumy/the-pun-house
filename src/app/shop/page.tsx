@@ -109,7 +109,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
             🌟 All
           </Link>
 
-          {allCategories.map((cat) => (
+          {allCategories.filter((cat) => allProducts.some((p) => p.categorySlug === cat.slug)).map((cat) => (
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}

@@ -80,30 +80,6 @@ export function Footer() {
                   🧥 Sweatshirts
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/shop?category=posters"
-                  className="hover:text-bubblegum transition-colors"
-                >
-                  🖼️ Posters
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=mugs"
-                  className="hover:text-bubblegum transition-colors"
-                >
-                  ☕ Mugs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=stickers"
-                  className="hover:text-bubblegum transition-colors"
-                >
-                  ✨ Stickers
-                </Link>
-              </li>
             </ul>
           </div>
 

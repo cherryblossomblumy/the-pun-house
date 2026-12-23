@@ -35,7 +35,10 @@ async function getFeaturedProducts() {
 }
 
 async function getCategories() {
-  return await db.select().from(categories);
+  // Only categories with something published get a tile.
+  const stocked = await db.select({ id: products.categoryId }).from(products).where(eq(products.published, true));
+  const ids = new Set(stocked.map((p) => p.id));
+  return (await db.select().from(categories)).filter((c) => ids.has(c.id));
 }
 
 
@@ -99,7 +102,7 @@ export default async function HomePage() {
             </p>
 
             <p className="text-lg md:text-xl text-white/80 max-w-xl mx-auto mb-8">
-              Greeting cards, t-shirts, posters, mugs & more — all
+              Greeting cards, t-shirts and sweatshirts, all
               hilariously punny and guaranteed to make you smile!
             </p>
 
@@ -185,7 +188,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {allCategories.map((cat, i) => (
             <Link
               key={cat.id}
