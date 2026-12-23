@@ -37,20 +37,14 @@ export function Footer() {
               Life&apos;s too short for boring gifts. We make puns so good,
               they&apos;ll make you groan AND grin.
             </p>
-            <div className="flex gap-3 mt-4 text-2xl">
-              <span className="cursor-pointer hover:scale-125 transition-transform">
-                📸
-              </span>
-              <span className="cursor-pointer hover:scale-125 transition-transform">
-                🐦
-              </span>
-              <span className="cursor-pointer hover:scale-125 transition-transform">
-                📘
-              </span>
-              <span className="cursor-pointer hover:scale-125 transition-transform">
-                🎵
-              </span>
-            </div>
+            <a
+              href="https://www.pinterest.com/thepunhouse/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-block text-sm font-bold underline hover:text-bubblegum"
+            >
+              📌 Follow us on Pinterest
+            </a>
           </div>
 
           {/* Shop */}

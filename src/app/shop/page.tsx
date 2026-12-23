@@ -2,12 +2,33 @@ import { db } from "@/db";
 import { products, categories } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ProductCard } from "@/components/ProductCard";
 
 export const dynamic = "force-dynamic";
 
 interface ShopPageProps {
   searchParams: Promise<{ category?: string }>;
+}
+
+const shopCopy: Record<string, [string, string]> = {
+  "greeting-cards": ["Funny Pun Greeting Cards", "Pun greeting cards for birthdays, love, thank-yous and more from The Pun House."],
+  "t-shirts": ["Pun T-Shirts", "Browse pun T-shirts from The Pun House."],
+  sweatshirts: ["Funny Pun Sweatshirts", "Pun sweatshirts for drinks, brunch and bananas from The Pun House."],
+};
+
+export async function generateMetadata({ searchParams }: ShopPageProps): Promise<Metadata> {
+  const { category } = await searchParams;
+  const known = category ? shopCopy[category] : undefined;
+  const [name, description] = known ?? ["Shop All Pun Cards & Apparel", "Browse every pun greeting card, T-shirt and sweatshirt from The Pun House."];
+  const title = `${name} | The Pun House`;
+  const url = known ? `/shop?category=${category}` : "/shop";
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: "The Pun House", type: "website", images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "The Pun House" }] },
+  };
 }
 
 export default async function ShopPage({ searchParams }: ShopPageProps) {

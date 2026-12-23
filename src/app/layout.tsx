@@ -8,9 +8,16 @@ import { Analytics } from "@/components/Analytics";
 import { CookieConsent } from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thepunhouse.com"),
+  openGraph: {
+    siteName: "The Pun House",
+    type: "website",
+    images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "The Pun House" }],
+  },
+  twitter: { card: "summary_large_image" },
   title: "The Pun House 🎉 — Puns So Good, They Hurt",
   description:
-    "The punniest shop on the internet! Greeting cards, t-shirts, posters, mugs, and stickers that'll make you groan and grin.",
+    "The punniest shop on the internet! Greeting cards, T-shirts and sweatshirts that'll make you groan and grin.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
