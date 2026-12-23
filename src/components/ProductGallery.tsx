@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface ProductGalleryProps {
   images: string[];
@@ -18,6 +18,15 @@ export function ProductGallery({
   const [selectedImage, setSelectedImage] = useState(0);
 
   const galleryImages = images.length > 0 ? images : ["/images/placeholder.jpg"];
+
+  useEffect(() => {
+    const show = (event: Event) => {
+      const index = images.indexOf((event as CustomEvent<string>).detail);
+      if (index >= 0) setSelectedImage(index);
+    };
+    window.addEventListener("pun:photo", show);
+    return () => window.removeEventListener("pun:photo", show);
+  }, [images]);
 
   return (
     <div className="relative">

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/db";
 import { cartItems, products } from "@/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, isNull } from "drizzle-orm";
+import { resolveChoice, unitPrice } from "@/lib/options";
 
 // GET cart items
 export async function GET(request: NextRequest) {
@@ -21,6 +22,9 @@ export async function GET(request: NextRequest) {
       price: products.price,
       image: products.image,
       tagline: products.tagline,
+      size: cartItems.size,
+      color: cartItems.color,
+      options: products.options,
     })
     .from(cartItems)
     .innerJoin(products, eq(cartItems.productId, products.id))
@@ -32,13 +36,18 @@ export async function GET(request: NextRequest) {
       )
     );
 
-  return NextResponse.json({ items });
+  // A line saved before the product had these choices can't be ordered, so it isn't shown.
+  return NextResponse.json({
+    items: items
+      .filter((item) => resolveChoice(item.options, item.size, item.color))
+      .map(({ options, ...item }) => ({ ...item, price: unitPrice(item.price, options, item.size).toFixed(2) })),
+  });
 }
 
 // ADD to cart
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const { sessionId, productId } = body;
+  const { sessionId, productId, size, color } = body;
 
   if (!sessionId || !productId) {
     return NextResponse.json(
@@ -48,7 +57,7 @@ export async function POST(request: NextRequest) {
   }
 
   const [product] = await db
-    .select({ id: products.id })
+    .select({ id: products.id, options: products.options })
     .from(products)
     .where(
       and(
@@ -66,6 +75,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const choice = resolveChoice(product.options, size, color);
+  if (!choice) {
+    return NextResponse.json({ error: "Please pick a size and color." }, { status: 400 });
+  }
+
   // Check if item already in cart
   const existing = await db
     .select()
@@ -73,7 +87,9 @@ export async function POST(request: NextRequest) {
     .where(
       and(
         eq(cartItems.sessionId, sessionId),
-        eq(cartItems.productId, productId)
+        eq(cartItems.productId, productId),
+        choice.size ? eq(cartItems.size, choice.size) : isNull(cartItems.size),
+        choice.color ? eq(cartItems.color, choice.color) : isNull(cartItems.color)
       )
     )
     .limit(1);
@@ -89,6 +105,8 @@ export async function POST(request: NextRequest) {
       sessionId,
       productId,
       quantity: 1,
+      size: choice.size,
+      color: choice.color,
     });
   }
 

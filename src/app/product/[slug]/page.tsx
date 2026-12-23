@@ -5,6 +5,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { NotifyMe } from "@/components/NotifyMe";
 import { AddToCartButton } from "@/components/AddToCartButton";
+import { BuyOptions } from "@/components/BuyOptions";
+import { hasOptions } from "@/lib/options";
+import { reviewsFor } from "@/lib/reviews";
+import { Reviews } from "@/components/Reviews";
 import { ProductGallery } from "@/components/ProductGallery";
 
 export const dynamic = "force-dynamic";
@@ -83,6 +87,7 @@ export default async function ProductPage({
       bestSeller: products.bestSeller,
       stockCount: products.stockCount,
       notifyOnly: products.notifyOnly,
+      options: products.options,
       categoryName: categories.name,
       categorySlug: categories.slug,
       categoryEmoji: categories.emoji,
@@ -238,8 +243,8 @@ export default async function ProductPage({
               {product.tagline}
             </p>
 
-            {/* Price */}
-            <div className="flex items-center gap-3 mb-6">
+            {/* Price (apparel with choices shows it beside the size picker) */}
+            {(product.notifyOnly || !hasOptions(product.options)) && <div className="flex items-center gap-3 mb-6">
               <span
                 className="text-4xl font-bold text-grape"
                 style={{ fontFamily: "var(--font-display)" }}
@@ -264,7 +269,7 @@ export default async function ProductPage({
                   </span>
                 </>
               )}
-            </div>
+            </div>}
 
             {product.notifyOnly ? <div className="space-y-3 mb-6">
               <p className="font-bold text-grape">Coming soon</p>
@@ -289,7 +294,9 @@ export default async function ProductPage({
             )}
 
             {/* Add to Cart */}
-            <AddToCartButton productId={product.id} />
+            {hasOptions(product.options) && product.stockCount > 0
+              ? <BuyOptions productId={product.id} price={product.price} options={product.options} />
+              : <AddToCartButton productId={product.id} />}
 
             </>}
 
@@ -318,6 +325,8 @@ export default async function ProductPage({
           </div>
         </div>
       </div>
+
+      {reviewsFor(product.slug).length > 0 && <Reviews reviews={reviewsFor(product.slug)} heading="Reviews of this card from our Etsy shop" />}
 
       {/* Related Products */}
       {relatedProducts.length > 0 && (

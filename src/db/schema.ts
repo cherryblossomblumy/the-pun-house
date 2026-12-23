@@ -12,6 +12,7 @@ import {
   primaryKey,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { ProductOptions } from "@/lib/options";
 
 export const categories = pgTable("categories", {
   id: serial("id").primaryKey(),
@@ -56,6 +57,7 @@ categoryId: integer("category_id")
   stockCount: integer("stock_count").default(100).notNull(),
 
   releaseId: varchar("release_id", { length: 64 }).references(() => catalogReleases.id),
+  options: jsonb("options").$type<ProductOptions>(),
   notifyOnly: boolean("notify_only").notNull().default(false),
   published: boolean("published").default(true).notNull(),
 
@@ -101,6 +103,8 @@ export const orderItems = pgTable("order_items", {
   price: numeric("price", { precision: 10, scale: 2 }).notNull(),
   quantity: integer("quantity").notNull(),
   image: varchar("image", { length: 500 }).notNull(),
+  size: varchar("size", { length: 40 }),
+  color: varchar("color", { length: 40 }),
 });
 export const cartItems = pgTable("cart_items", {
   id: serial("id").primaryKey(),
@@ -109,6 +113,8 @@ export const cartItems = pgTable("cart_items", {
     .references(() => products.id)
     .notNull(),
   quantity: integer("quantity").default(1).notNull(),
+  size: varchar("size", { length: 40 }),
+  color: varchar("color", { length: 40 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 

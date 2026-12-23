@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { orders, orderItems } from "@/db/schema";
+import { choiceLabel } from "@/lib/options";
 import { desc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
@@ -264,7 +265,7 @@ export async function PATCH(request: Request) {
       (item) => `
         <tr>
           <td style="padding: 8px 0; border-bottom: 1px solid #eee;">
-            ${item.name}
+            ${item.name}${item.size || item.color ? ` (${choiceLabel(item.size, item.color)})` : ""}
           </td>
           <td style="padding: 8px 0; border-bottom: 1px solid #eee; text-align: center;">
             ${item.quantity}

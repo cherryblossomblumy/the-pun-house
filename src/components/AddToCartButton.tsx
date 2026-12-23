@@ -3,7 +3,7 @@
 import { useCart } from "./CartProvider";
 import { useState } from "react";
 
-export function AddToCartButton({ productId }: { productId: number }) {
+export function AddToCartButton({ productId, size, color, blocked }: { productId: number; size?: string; color?: string; blocked?: string }) {
   const { addToCart } = useCart();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
@@ -11,7 +11,7 @@ export function AddToCartButton({ productId }: { productId: number }) {
 
   const handleAdd = async () => {
     setAdding(true);
-    const ok = await addToCart(productId);
+    const ok = await addToCart(productId, size, color);
     setAdding(false);
     setFailed(!ok);
     if (!ok) return;
@@ -23,7 +23,7 @@ export function AddToCartButton({ productId }: { productId: number }) {
     <div className="flex flex-wrap gap-3">
       <button
         onClick={handleAdd}
-        disabled={adding}
+        disabled={adding || Boolean(blocked)}
         className={`btn-fun flex-1 font-bold text-lg py-4 rounded-2xl shadow-xl transition-all ${
           added
             ? "bg-gradient-to-r from-mint to-sky text-white"
@@ -38,7 +38,7 @@ export function AddToCartButton({ productId }: { productId: number }) {
         ) : added ? (
           <span>✅ Added to Cart!</span>
         ) : (
-          <span>Add to Cart</span>
+          <span>{blocked || "Add to Cart"}</span>
         )}
       </button>
       {failed && <p role="alert" className="w-full text-sm text-red-800">That didn&apos;t go into your cart. Please try again.</p>}

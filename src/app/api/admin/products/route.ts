@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/db";
+import { colorsToText, optionsFromText, sizesToText } from "@/lib/options";
 import { products } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
@@ -28,6 +29,7 @@ export async function POST(request: NextRequest) {
       featured,
       bestSeller,
       stockCount,
+      options,
     } = body;
 
     const numericPrice = Number(price);
@@ -112,6 +114,7 @@ if (
         featured: Boolean(featured),
         bestSeller: Boolean(bestSeller),
         stockCount: numericStockCount,
+        ...(options !== undefined && { options: optionsFromText(sizesToText(options), colorsToText(options), options) }),
       })
       .returning();
 

@@ -17,6 +17,9 @@ CREATE TABLE IF NOT EXISTS catalog_release_media (
 );
 ALTER TABLE products ADD COLUMN IF NOT EXISTS release_id varchar(64) REFERENCES catalog_releases(id),
   ADD COLUMN IF NOT EXISTS notify_only boolean NOT NULL DEFAULT false;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS options jsonb;
+ALTER TABLE cart_items ADD COLUMN IF NOT EXISTS size varchar(40), ADD COLUMN IF NOT EXISTS color varchar(40);
+ALTER TABLE order_items ADD COLUMN IF NOT EXISTS size varchar(40), ADD COLUMN IF NOT EXISTS color varchar(40);
 CREATE TABLE IF NOT EXISTS availability_requests (
   id serial PRIMARY KEY,
   product_id integer NOT NULL REFERENCES products(id),

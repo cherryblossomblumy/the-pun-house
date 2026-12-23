@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import Link from "next/link";
+import { choiceLabel } from "@/lib/options";
 
 export default function CartPage() {
   const {
@@ -146,6 +147,9 @@ export default function CartPage() {
                 <p className="hidden sm:block text-sm text-gray-500 truncate">
                   {item.tagline}
                 </p>
+                {(item.size || item.color) && (
+                  <p className="mt-1 text-sm font-semibold text-retro-dark">{choiceLabel(item.size, item.color)}</p>
+                )}
                 <p className="text-grape font-bold text-lg mt-1">
                   ${parseFloat(item.price).toFixed(2)}
                 </p>

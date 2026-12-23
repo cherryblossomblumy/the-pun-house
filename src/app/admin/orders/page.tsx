@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { choiceLabel } from "@/lib/options";
 
 type OrderItem = {
   id: number;
@@ -11,6 +12,8 @@ type OrderItem = {
   price: string;
   quantity: number;
   image: string;
+  size: string | null;
+  color: string | null;
 };
 
 type Order = {
@@ -749,6 +752,12 @@ export default function OrdersPage() {
                             <p className="font-bold text-retro-dark">
                               {item.name}
                             </p>
+
+                            {(item.size || item.color) && (
+
+                              <p className="text-sm font-bold text-retro-dark">{choiceLabel(item.size, item.color)}</p>
+
+                            )}
 
                             <p className="text-sm text-gray-500">
                               Qty {item.quantity} × $

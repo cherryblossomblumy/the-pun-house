@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/db";
+import { colorsToText, optionsFromText, sizesToText } from "@/lib/options";
 import { products } from "@/db/schema";
 import { and, eq, ne } from "drizzle-orm";
 
@@ -88,6 +89,7 @@ if (!session?.user) {
       featured,
       bestSeller,
       stockCount,
+      options,
     } = body;
 
     const numericPrice = Number(price);
@@ -140,21 +142,11 @@ if (
     const finalImages =
       imageList.length > 0 ? imageList : [primaryImage];
 
-    const slug = String(name)
-      .toLowerCase()
-      .trim()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-
+    // Editing keeps the product's web address, so shared links, reviews and occasion lists don't break.
     const existing = await db
       .select({ id: products.id })
       .from(products)
-      .where(
-        and(
-          eq(products.slug, slug),
-          ne(products.id, productId)
-        )
-      )
+      .where(and(eq(products.name, String(name).trim()), ne(products.id, productId)))
       .limit(1);
 
     if (existing.length > 0) {
@@ -168,7 +160,6 @@ if (
       .update(products)
       .set({
         name: String(name).trim(),
-        slug,
         tagline: String(tagline).trim(),
         description: String(description).trim(),
         price: numericPrice.toFixed(2),
@@ -178,6 +169,7 @@ if (
         featured: Boolean(featured),
         bestSeller: Boolean(bestSeller),
         stockCount: numericStockCount,
+        ...(options !== undefined && { options: optionsFromText(sizesToText(options), colorsToText(options), options) }),
       })
       .where(eq(products.id, productId))
       .returning();

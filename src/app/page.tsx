@@ -3,6 +3,12 @@ import { products, categories } from "@/db/schema";
 import { asc, desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
+import { CardFivePack } from "@/components/CardFivePack";
+import { Reviews } from "@/components/Reviews";
+import { reviews } from "@/lib/reviews";
+import { occasions } from "@/lib/occasions";
+import { buyableCards } from "@/lib/cards";
+import { hasOptions } from "@/lib/options";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +25,7 @@ async function getFeaturedProducts() {
       featured: products.featured,
       bestSeller: products.bestSeller,
       notifyOnly: products.notifyOnly,
+      options: products.options,
       categoryEmoji: categories.emoji,
     })
     .from(products)
@@ -65,10 +72,11 @@ async function getSlides() {
 }
 
 export default async function HomePage() {
-  const [featuredProducts, allCategories, slides] = await Promise.all([
+  const [featuredProducts, allCategories, slides, cards] = await Promise.all([
     getFeaturedProducts(),
     getCategories(),
     getSlides(),
+    buyableCards(),
   ]);
 
   return (
@@ -186,6 +194,22 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Occasions, Valentine's first */}
+      <section className="max-w-7xl mx-auto px-4 pt-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-retro-dark text-center mb-6" style={{ fontFamily: "var(--font-display)" }}>
+          Shop by <span className="text-bubblegum">Occasion</span>
+        </h2>
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-4">
+          {occasions.map((o, i) => (
+            <Link key={o.key} href={`/shop?occasion=${o.key}`}
+              className={`product-card rounded-2xl p-4 text-center shadow-md border-2 hover:border-bubblegum ${i === 0 ? "col-span-2 lg:col-span-1 bg-bubblegum/10 border-bubblegum" : "bg-white border-transparent"}`}>
+              <span aria-hidden="true" className="block text-4xl mb-1">{o.emoji}</span>
+              <span className="block font-bold text-retro-dark" style={{ fontFamily: "var(--font-display)" }}>{o.name}</span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       {/* Categories */}
       <section className="max-w-7xl mx-auto px-4 py-16">
         <div className="text-center mb-10">
@@ -271,6 +295,7 @@ export default async function HomePage() {
                 image={product.image}
                 bestSeller={product.bestSeller}
                 notifyOnly={product.notifyOnly}
+                needsChoice={hasOptions(product.options)}
                 featured={product.featured}
                 categoryEmoji={product.categoryEmoji}
               />
@@ -289,6 +314,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {cards.length >= 5 && <CardFivePack cards={cards} />}
+
+      <Reviews reviews={reviews} heading="What our Etsy buyers say" />
+
       {/* Fun CTA Banner */}
       <section className="bg-gradient-to-r from-sunshine via-coral to-bubblegum py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
@@ -298,10 +327,6 @@ export default async function HomePage() {
 
           <div className="hidden md:block absolute bottom-5 right-10 text-8xl -rotate-12">
             🎉
-          </div>
-
-          <div className="hidden md:block absolute top-10 right-1/3 text-6xl rotate-45">
-            ⭐
           </div>
         </div>
 

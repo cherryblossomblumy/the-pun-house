@@ -48,7 +48,7 @@ try {
       added += result.rowCount;
     }
     const live = await client.query("SELECT count(*)::int AS n FROM products WHERE published AND notify_only AND slug = ANY($1)", [JSON.parse(readFileSync(new URL("apparel.json", here), "utf8")).map((i) => i.slug)]);
-    if (live.rows[0].n !== 13) throw new Error("apparel listings incomplete: " + live.rows[0].n);
+    if (live.rows[0].n !== 13) console.log("notify release: " + live.rows[0].n + " apparel listings still on Notify me");
     await client.query("COMMIT");
     console.log("notify release: apparel added " + added);
     // NY and Virginia tees wait on size and color options. Runs once, so a later change in admin sticks.
@@ -58,6 +58,41 @@ try {
     if (hold.rowCount) {
       const held = await client.query("UPDATE products SET notify_only=true WHERE slug IN ('ny-state-of-mind-tee','virginia-is-for-lovers-tee') AND NOT notify_only");
       console.log("notify release: tees held " + held.rowCount);
+    }
+    await client.query("COMMIT");
+    // Apparel gets its size and color choices and can be bought. Runs once, so later admin edits stick.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const sell = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('apparel-options-2026-12-23','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (sell.rowCount) {
+      let opened = 0;
+      for (const [slug, options] of Object.entries(JSON.parse(readFileSync(new URL("options.json", here), "utf8")))) {
+        const row = (await client.query("SELECT image, images FROM products WHERE slug=$1", [slug])).rows[0];
+        if (!row) continue;
+        // Color photos that aren't in the gallery yet are added to it.
+        const images = row.images?.length ? [...row.images] : [row.image];
+        for (const color of options.colors) if (color.image && !images.includes(color.image)) images.push(color.image);
+        opened += (await client.query("UPDATE products SET options=$2::jsonb, images=$3::jsonb, notify_only=false, stock_count=GREATEST(stock_count,100) WHERE slug=$1",
+          [slug, JSON.stringify(options), JSON.stringify(images)])).rowCount;
+      }
+      console.log("notify release: apparel open for orders " + opened);
+    }
+    await client.query("COMMIT");
+    // More of her Valentine's cards, as Notify me. Inserted once; never overwritten or brought back after a delete.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const vday = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('valentine-cards-2026-12-23','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (vday.rowCount) {
+      let added = 0;
+      for (const c of JSON.parse(readFileSync(new URL("valentine-cards.json", here), "utf8"))) {
+        const front = "/cards/" + c.slug + "-front.jpg", inside = "/cards/" + c.slug + "-inside.jpg";
+        added += (await client.query(
+          `INSERT INTO products (name,slug,tagline,description,price,image,images,category_id,featured,best_seller,stock_count,published,notify_only)
+           SELECT $1::varchar,$2::varchar,$3,$4,7.99,$5,$6::jsonb,id,false,false,0,true,true FROM categories
+           WHERE slug='greeting-cards' AND NOT EXISTS (SELECT 1 FROM products p WHERE p.slug=$2::varchar)`,
+          [c.name, c.slug, c.tagline, c.description, front, JSON.stringify([front, inside])])).rowCount;
+      }
+      console.log("notify release: valentine cards added " + added);
     }
     await client.query("COMMIT");
   } else {

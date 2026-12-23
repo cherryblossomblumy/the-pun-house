@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { db } from "@/db";
 import { cartItems, products } from "@/db/schema";
 import { and, eq, inArray } from "drizzle-orm";
+import { choiceLabel, resolveChoice, unitPrice } from "@/lib/options";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -35,6 +36,9 @@ export async function POST(request: NextRequest) {
         stockCount: products.stockCount,
         notifyOnly: products.notifyOnly,
         published: products.published,
+        size: cartItems.size,
+        color: cartItems.color,
+        options: products.options,
       })
       .from(cartItems)
       .innerJoin(products, eq(cartItems.productId, products.id))
@@ -54,6 +58,14 @@ export async function POST(request: NextRequest) {
       await db.delete(cartItems).where(and(eq(cartItems.sessionId,sessionId),inArray(cartItems.id,remove)));
       return NextResponse.json({error:"A coming-soon item was removed from this cart. Refresh your cart before checking out."},{status:409});
     }
+
+    const unchosen = items.filter((item) => !resolveChoice(item.options, item.size, item.color));
+    if (unchosen.length) {
+      await db.delete(cartItems).where(and(eq(cartItems.sessionId, sessionId), inArray(cartItems.id, unchosen.map((item) => item.id))));
+      return NextResponse.json({ error: "Please add that shirt again and pick its size and color." }, { status: 409 });
+    }
+    // The size upcharge is applied here, from the database, never from the browser.
+    for (const item of items) item.price = unitPrice(item.price, item.options, item.size).toFixed(2);
 
     for (const item of items) {
       if (item.quantity > item.stockCount) {
@@ -78,7 +90,7 @@ export async function POST(request: NextRequest) {
         price_data: {
           currency: "usd",
           product_data: {
-            name: item.name,
+            name: item.size || item.color ? `${item.name} (${choiceLabel(item.size, item.color)})` : item.name,
           },
           unit_amount: Math.round(Number(item.price) * 100),
         },
@@ -107,18 +119,23 @@ if (!siteUrl) {
   );
 }
 
-    // Snapshot of exactly what is being charged (productId:quantity:cents), so the
+    // Snapshot of exactly what is being charged (productId:quantity:cents:size:color), so the
     // order is built from this and not from a cart that can change mid-payment.
-    const charged = items
-      .map((item) => `${item.productId}:${item.quantity}:${Math.round(Number(item.price) * 100)}`)
-      .join(",");
-
-    if (charged.length > 500) {
+    // Stripe caps each metadata value at 500 characters, so long carts spill into items_1, items_2...
+    const chunks: string[] = [];
+    for (const item of items) {
+      const entry = `${item.productId}:${item.quantity}:${Math.round(Number(item.price) * 100)}:${item.size ?? ""}:${item.color ?? ""}`;
+      const last = chunks[chunks.length - 1];
+      if (last !== undefined && last.length + entry.length + 1 <= 500) chunks[chunks.length - 1] = `${last},${entry}`;
+      else chunks.push(entry);
+    }
+    if (chunks.length > 40) {
       return NextResponse.json(
         { error: "Please check out with fewer different items at once." },
         { status: 400 }
       );
     }
+    const charged = Object.fromEntries(chunks.map((chunk, i) => [i ? `items_${i}` : "items", chunk]));
 
     const checkoutSession = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -131,7 +148,7 @@ if (!siteUrl) {
       },
       metadata: {
         sessionId,
-        items: charged,
+        ...charged,
       },
       success_url: `${siteUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/cart`,

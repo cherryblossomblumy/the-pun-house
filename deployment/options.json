@@ -1,0 +1,584 @@
+{
+ "alcohol-you-later-sweatshirt-bar-glasses": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "Pink",
+    "image": "/apparel/alcohol-you-later-sweatshirt-bar-glasses-2.jpg"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/alcohol-you-later-sweatshirt-bar-glasses-5.jpg"
+   },
+   {
+    "name": "Sand",
+    "image": "/apparel/alcohol-you-later-sweatshirt-bar-glasses-3.jpg"
+   },
+   {
+    "name": "Gray",
+    "image": "/apparel/alcohol-you-later-sweatshirt-bar-glasses-4.jpg"
+   }
+  ]
+ },
+ "alcohol-you-later-sweatshirt-dancing-drink": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "White with pink print",
+    "image": "/apparel/alcohol-you-later-sweatshirt-dancing-drink-5.jpg"
+   },
+   {
+    "name": "White with red print",
+    "image": "/apparel/alcohol-you-later-sweatshirt-dancing-drink-1.jpg"
+   },
+   {
+    "name": "White with green print",
+    "image": "/apparel/alcohol-you-later-sweatshirt-dancing-drink-4.jpg"
+   },
+   {
+    "name": "White with rainbow stars",
+    "image": "/apparel/colors/dancing-drink-rainbow.jpg"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/alcohol-you-later-sweatshirt-dancing-drink-2.jpg"
+   },
+   {
+    "name": "Sand",
+    "image": "/apparel/alcohol-you-later-sweatshirt-dancing-drink-3.jpg"
+   }
+  ]
+ },
+ "drink-happy-thoughts-sweatshirt-coupes": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "Pink",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-coupes-1.jpg"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-coupes-2.jpg"
+   },
+   {
+    "name": "Sand",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-coupes-3.jpg"
+   },
+   {
+    "name": "Gray",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-coupes-4.jpg"
+   }
+  ]
+ },
+ "drink-happy-thoughts-sweatshirt-pinup": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "White with pink print",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-pinup-2.jpg"
+   },
+   {
+    "name": "White with blue print",
+    "image": "/apparel/drink-happy-thoughts-sweatshirt-pinup-1.jpg"
+   }
+  ]
+ },
+ "thats-bananas-sweatshirt-the-bunch": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "Sand",
+    "image": "/apparel/thats-bananas-sweatshirt-the-bunch-6.jpg"
+   },
+   {
+    "name": "Pink",
+    "image": "/apparel/thats-bananas-sweatshirt-the-bunch-2.jpg"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/thats-bananas-sweatshirt-the-bunch-3.jpg"
+   },
+   {
+    "name": "White",
+    "image": "/apparel/thats-bananas-sweatshirt-the-bunch-4.jpg"
+   },
+   {
+    "name": "Forest green",
+    "image": "/apparel/thats-bananas-sweatshirt-the-bunch-5.jpg"
+   }
+  ]
+ },
+ "thats-bananas-sweatshirt-with-stars": {
+  "sizes": [
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 2
+   }
+  ],
+  "colors": [
+   {
+    "name": "Black",
+    "image": "/apparel/thats-bananas-sweatshirt-with-stars-2.jpg"
+   },
+   {
+    "name": "Forest green",
+    "image": "/apparel/thats-bananas-sweatshirt-with-stars-3.jpg"
+   },
+   {
+    "name": "Pink",
+    "image": "/apparel/thats-bananas-sweatshirt-with-stars-4.jpg"
+   },
+   {
+    "name": "Sand",
+    "image": "/apparel/thats-bananas-sweatshirt-with-stars-5.jpg"
+   },
+   {
+    "name": "White",
+    "image": "/apparel/colors/bananas-stars-white.jpg"
+   }
+  ]
+ },
+ "some-people-find-me-cheesy-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/some-people-find-me-cheesy-tee-1.jpg"
+   }
+  ]
+ },
+ "this-is-how-i-roll-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/this-is-how-i-roll-tee-1.jpg"
+   }
+  ]
+ },
+ "can-i-get-a-putt-putt-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/can-i-get-a-putt-putt-tee-1.jpg"
+   }
+  ]
+ },
+ "stay-pawsitive-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/stay-pawsitive-tee-1.jpg"
+   }
+  ]
+ },
+ "take-me-home-rocky-road-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/take-me-home-rocky-road-tee-1.jpg"
+   }
+  ]
+ },
+ "sundae-funday-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/sundae-funday-tee-1.jpg"
+   }
+  ]
+ },
+ "friend-of-wine-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/apparel/friend-of-wine-tee-2.jpg"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/friend-of-wine-tee-1.jpg"
+   }
+  ]
+ },
+ "ny-state-of-mind-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White",
+    "image": "/images/ny-state-of-mind-tee.png"
+   },
+   {
+    "name": "Black",
+    "image": "/apparel/colors/ny-black.jpg"
+   }
+  ]
+ },
+ "virginia-is-for-lovers-tee": {
+  "sizes": [
+   {
+    "name": "XS",
+    "extra": 0
+   },
+   {
+    "name": "S",
+    "extra": 0
+   },
+   {
+    "name": "M",
+    "extra": 0
+   },
+   {
+    "name": "L",
+    "extra": 0
+   },
+   {
+    "name": "XL",
+    "extra": 0
+   },
+   {
+    "name": "2X",
+    "extra": 4
+   }
+  ],
+  "colors": [
+   {
+    "name": "White with black print",
+    "image": "https://3t9xpfab7k6euyqd.public.blob.vercel-storage.com/products/1785091569429-virginia-is-for-lovers-tee.png"
+   },
+   {
+    "name": "White with blue print",
+    "image": "/apparel/colors/va-white-blue.jpg"
+   },
+   {
+    "name": "Black with white print",
+    "image": "/apparel/colors/va-black-white.jpg"
+   }
+  ]
+ }
+}

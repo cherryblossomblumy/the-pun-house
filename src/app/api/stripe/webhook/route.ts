@@ -4,6 +4,7 @@ import { Resend } from "resend";
 import { db } from "@/db";
 import { cartItems, orderItems, orders, products } from "@/db/schema";
 import { eq, and, inArray, sql } from "drizzle-orm";
+import { choiceLabel } from "@/lib/options";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const webhookSecretValue = process.env.STRIPE_WEBHOOK_SECRET;
@@ -97,12 +98,17 @@ export async function POST(request: NextRequest) {
         return { alreadyProcessed: true };
       }
 
-      const charged = (session.metadata?.items ?? "")
+      const snapshot = Object.entries(session.metadata ?? {})
+        .filter(([key]) => /^items(_\d+)?$/.test(key))
+        .sort(([a], [b]) => Number(a.split("_")[1] ?? 0) - Number(b.split("_")[1] ?? 0))
+        .map(([, value]) => value)
+        .join(",");
+      const charged = snapshot
         .split(",")
         .filter(Boolean)
         .map((entry) => {
-          const [productId, quantity, cents] = entry.split(":").map(Number);
-          return { productId, quantity, price: (cents / 100).toFixed(2) };
+          const [productId, quantity, cents, size, color] = entry.split(":");
+          return { productId: Number(productId), quantity: Number(quantity), price: (Number(cents) / 100).toFixed(2), size: size || null, color: color || null };
         });
 
       // Sessions opened before the snapshot existed fall back to the cart.
@@ -113,6 +119,8 @@ export async function POST(request: NextRequest) {
               productId: cartItems.productId,
               quantity: cartItems.quantity,
               price: products.price,
+              size: cartItems.size,
+              color: cartItems.color,
             })
             .from(cartItems)
             .innerJoin(products, eq(cartItems.productId, products.id))
@@ -193,6 +201,8 @@ export async function POST(request: NextRequest) {
           price: item.price,
           quantity: item.quantity,
           image: item.image,
+          size: item.size,
+          color: item.color,
         });
 
         await tx
@@ -226,6 +236,7 @@ export async function POST(request: NextRequest) {
     name: item.name,
     quantity: item.quantity,
     price: item.price,
+    choice: choiceLabel(item.size, item.color),
   })),
 };
 
@@ -244,8 +255,9 @@ export async function POST(request: NextRequest) {
       name: string;
       quantity: number;
       price: string;
+      choice: string;
     }) =>
-      `<li>${item.name} × ${item.quantity} — $${(
+      `<li>${item.name}${item.choice ? ` <strong>(${item.choice})</strong>` : ""} × ${item.quantity} — $${(
         Number(item.price) * item.quantity
       ).toFixed(2)}</li>`
   )

@@ -24,6 +24,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${BASE_URL}/shop`,
       lastModified: new Date(),
     },
+    ...["valentines", "birthday", "anniversary", "thank-you", "just-because"].map((key) => ({
+      url: `${BASE_URL}/shop?occasion=${key}`,
+      lastModified: new Date(),
+    })),
     {
       url: `${BASE_URL}/shipping`,
       lastModified: new Date(),

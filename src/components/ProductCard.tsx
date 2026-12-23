@@ -14,6 +14,7 @@ interface ProductCardProps {
   bestSeller: boolean;
   featured: boolean;
   notifyOnly?: boolean;
+  needsChoice?: boolean;
   categoryEmoji?: string;
 }
 
@@ -29,6 +30,7 @@ export function ProductCard({
   featured,
   categoryEmoji,
   notifyOnly,
+  needsChoice,
 }: ProductCardProps) {
   const { addToCart, isLoading } = useCart();
 
@@ -101,6 +103,10 @@ export function ProductCard({
           {notifyOnly ? (
             <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
               🔔 Notify me
+            </Link>
+          ) : needsChoice ? (
+            <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
+              Choose size
             </Link>
           ) : (
             <button

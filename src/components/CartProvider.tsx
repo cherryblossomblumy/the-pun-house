@@ -17,13 +17,15 @@ export interface CartItem {
   price: string;
   image: string;
   tagline: string;
+  size: string | null;
+  color: string | null;
 }
 
 interface CartContextType {
   items: CartItem[];
   totalItems: number;
   totalPrice: number;
-  addToCart: (productId: number) => Promise<boolean>;
+  addToCart: (productId: number, size?: string, color?: string) => Promise<boolean>;
   removeFromCart: (itemId: number) => Promise<void>;
   updateQuantity: (itemId: number, quantity: number) => Promise<void>;
   isLoading: boolean;
@@ -64,13 +66,13 @@ export function CartProvider({ children }: { children: ReactNode }) {
     fetchCart();
   }, [fetchCart]);
 
-  const addToCart = async (productId: number) => {
+  const addToCart = async (productId: number, size?: string, color?: string) => {
     setIsLoading(true);
     try {
       const res = await fetch("/api/cart", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ sessionId: getSessionId(), productId }),
+        body: JSON.stringify({ sessionId: getSessionId(), productId, size, color }),
       });
       await fetchCart();
       if (!res.ok) return false;

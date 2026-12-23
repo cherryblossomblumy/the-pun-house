@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { optionsFromText, sizesToText, colorsToText, type ProductOptions } from "@/lib/options";
 import { useParams, useRouter } from "next/navigation";
 
 type Category = {
@@ -21,6 +22,7 @@ type Product = {
   featured: boolean;
   bestSeller: boolean;
   stockCount: number;
+  options: ProductOptions | null;
 };
 
 export default function EditProductPage() {
@@ -33,6 +35,9 @@ export default function EditProductPage() {
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+  const [sizeText, setSizeText] = useState("");
+  const [colorText, setColorText] = useState("");
+  const [savedOptions, setSavedOptions] = useState<ProductOptions | null>(null);
 
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
 
@@ -92,6 +97,9 @@ export default function EditProductPage() {
         });
 
         setImagePreviews(images);
+        setSavedOptions(product.options);
+        setSizeText(sizesToText(product.options));
+        setColorText(colorsToText(product.options));
         setCategories(categoriesData.categories ?? []);
       } catch (err) {
         setError(
@@ -318,6 +326,7 @@ export default function EditProductPage() {
             price: Number(form.price),
             categoryId: Number(form.categoryId),
             stockCount: Number(form.stockCount),
+            options: optionsFromText(sizeText, colorText, savedOptions),
           }),
         }
       );
@@ -462,6 +471,17 @@ export default function EditProductPage() {
               }
               className="w-full rounded-xl border-2 border-gray-200 px-4 py-3 outline-none focus:border-bubblegum resize-y"
             />
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            <label className="block font-bold text-retro-dark">
+              Sizes <span className="font-normal text-gray-500">(leave blank for cards)</span>
+              <input value={sizeText} onChange={(e) => setSizeText(e.target.value)} placeholder="XS, S, M, L, XL, 2X +4" className="mt-2 w-full rounded-xl border-2 border-gray-200 px-4 py-3 font-normal outline-none focus:border-bubblegum" />
+            </label>
+            <label className="block font-bold text-retro-dark">
+              Colors
+              <input value={colorText} onChange={(e) => setColorText(e.target.value)} placeholder="Black, White" className="mt-2 w-full rounded-xl border-2 border-gray-200 px-4 py-3 font-normal outline-none focus:border-bubblegum" />
+            </label>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
