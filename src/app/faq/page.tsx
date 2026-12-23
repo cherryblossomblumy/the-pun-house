@@ -16,14 +16,14 @@ const faqs = [
       "Yes! Our products are made to order, which means we make your goodies after you place your order rather than keeping everything sitting around in a warehouse.",
   },
   {
-    question: "How long does it take to make my order?",
+    question: "When will my order ship?",
     answer:
-      "Production, the time it takes to make your order, is typically 2–4 business days. That does not include shipping. Once your order ships, you’ll receive tracking information by email.",
+      "Everything is made to order and ships in 2–4 business days. Delivery time is extra, and we’ll email your tracking information once it’s on the way.",
   },
   {
     question: "How long does shipping take?",
     answer:
-      "Shipping time is on top of the 2–4 business days of production. Standard U.S. delivery typically takes a few additional business days. Holidays, high order volume, and carrier delays can occasionally add extra time.",
+      "After it ships, standard U.S. delivery typically takes a few more business days. Holidays, high order volume, and carrier delays can occasionally add extra time.",
   },
   {
     question: "Do you ship outside the U.S.?",

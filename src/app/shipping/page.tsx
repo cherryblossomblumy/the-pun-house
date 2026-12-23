@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Shipping | The Pun House",
   description:
-    "Learn about production times, U.S. shipping, delivery, and order tracking at The Pun House.",
+    "Learn when orders ship, U.S. shipping, delivery, and order tracking at The Pun House.",
   alternates: {
     canonical: "https://thepunhouse.com/shipping",
   },
@@ -40,10 +40,8 @@ export default function ShippingPage() {
           </h2>
 
           <p className="text-gray-700 leading-relaxed">
-            Your order is made to order, because we don&apos;t believe in
-            one-size-fits-all fun. Production takes{" "}
-            <strong>2–4 business days</strong>. That&apos;s time to
-            make it. Shipping time is extra.
+            Your order is made just for you and <strong>ships in 2–4 business
+            days</strong>.
           </p>
         </div>
 
@@ -75,8 +73,8 @@ export default function ShippingPage() {
           </h2>
 
           <p className="text-gray-700 leading-relaxed">
-            Standard U.S. delivery typically takes a few additional
-            business days after production. Then the fun begins!
+            After it ships, standard U.S. delivery typically takes a few
+            more business days. Then the fun begins!
           </p>
         </div>
       </section>

@@ -304,6 +304,7 @@ export default async function ProductPage({
             <div className="grid grid-cols-2 gap-3 mt-6">
               {[
                 { emoji: "🚚", text: "Free shipping $35+" },
+                { emoji: "📦", text: "Ships in 2–4 business days" },
               ].map((perk, i) => (
                 <div
                   key={i}
