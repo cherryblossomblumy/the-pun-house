@@ -52,7 +52,7 @@ export function ProductCard({
       </div>
 
       {categoryEmoji && (
-        <span className="absolute top-3 right-3 z-10 text-2xl opacity-70 group-hover:opacity-100 group-hover:scale-125 transition-all">
+        <span className="hidden sm:block absolute top-3 right-3 z-10 text-2xl opacity-70 group-hover:opacity-100 group-hover:scale-125 transition-all">
           {categoryEmoji}
         </span>
       )}
@@ -70,19 +70,19 @@ export function ProductCard({
       </Link>
 
       {/* Content */}
-      <div className="p-5 flex flex-1 flex-col">
+      <div className="p-3 sm:p-5 flex flex-1 flex-col">
         <Link href={`/product/${slug}`}>
           <h3
-            className="font-bold text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight line-clamp-2 sm:min-h-[2.5em]"
+            className="font-bold text-sm sm:text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight line-clamp-2 sm:min-h-[2.5em]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {name}
           </h3>
         </Link>
-        <p className="text-sm text-gray-500 mt-1 line-clamp-1">{tagline}</p>
+        <p className="hidden sm:block text-sm text-gray-500 mt-1 line-clamp-1">{tagline}</p>
 
         {/* Price */}
-        <div className="flex items-center gap-2 mt-3">
+        <div className="flex items-center gap-2 mt-2 sm:mt-3">
           <span
             className="text-xl font-bold text-grape"
             style={{ fontFamily: "var(--font-display)" }}
@@ -90,14 +90,14 @@ export function ProductCard({
             ${parseFloat(price).toFixed(2)}
           </span>
           {comparePrice && (
-            <span className="text-sm text-gray-400 line-through">
+            <span className="text-sm text-gray-600 line-through">
               ${parseFloat(comparePrice).toFixed(2)}
             </span>
           )}
         </div>
 
         {/* Card action: same size and position on every card */}
-        <div className="mt-auto pt-4">
+        <div className="mt-auto pt-3 sm:pt-4">
           {notifyOnly ? (
             <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
               🔔 Notify me
@@ -108,7 +108,7 @@ export function ProductCard({
               disabled={isLoading}
               className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg disabled:opacity-50"
             >
-              {isLoading ? "Adding..." : "🛒 Add to Cart"}
+              {isLoading ? "Adding..." : "Add to Cart"}
             </button>
           )}
         </div>

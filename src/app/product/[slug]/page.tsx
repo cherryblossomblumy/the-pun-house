@@ -249,7 +249,7 @@ export default async function ProductPage({
 
               {product.comparePrice && (
                 <>
-                  <span className="text-xl text-gray-400 line-through">
+                  <span className="text-xl text-gray-600 line-through">
                     $
                     {parseFloat(product.comparePrice).toFixed(2)}
                   </span>
@@ -266,13 +266,6 @@ export default async function ProductPage({
               )}
             </div>
 
-            {/* Description */}
-            <div className="bg-cream rounded-2xl p-6 mb-6 border-2 border-sunshine/30">
-              <p className="text-gray-700 leading-relaxed whitespace-pre-line">
-                {product.description}
-              </p>
-            </div>
-
             {product.notifyOnly ? <div className="space-y-3 mb-6">
               <p className="font-bold text-grape">Coming soon</p>
               <NotifyMe slug={slug} />
@@ -283,14 +276,8 @@ export default async function ProductPage({
                 <span className="w-3 h-3 bg-mint rounded-full animate-pulse" />
 
                 <span className="text-mint font-semibold text-sm">
-                  In Stock
+                  Made to order
                 </span>
-
-                {product.stockCount < 20 && (
-                  <span className="text-coral font-bold text-sm ml-2 animate-bounce-gentle">
-                    🔥 Selling fast!
-                  </span>
-                )}
               </div>
             ) : (
               <div className="flex items-center gap-2 mb-6">
@@ -306,13 +293,17 @@ export default async function ProductPage({
 
             </>}
 
+            {/* Description */}
+            <div className="bg-cream rounded-2xl p-6 mb-6 border-2 border-sunshine/30">
+              <p className="text-gray-700 leading-relaxed whitespace-pre-line">
+                {product.description}
+              </p>
+            </div>
+
             {/* Perks */}
             <div className="grid grid-cols-2 gap-3 mt-6">
               {[
                 { emoji: "🚚", text: "Free shipping $35+" },
-                { emoji: "📦", text: "Made to order" },
-                { emoji: "💚", text: "Eco-friendly" },
-                { emoji: "🎁", text: "Gift-ready" },
               ].map((perk, i) => (
                 <div
                   key={i}

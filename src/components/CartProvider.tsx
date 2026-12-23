@@ -23,7 +23,7 @@ interface CartContextType {
   items: CartItem[];
   totalItems: number;
   totalPrice: number;
-  addToCart: (productId: number) => Promise<void>;
+  addToCart: (productId: number) => Promise<boolean>;
   removeFromCart: (itemId: number) => Promise<void>;
   updateQuantity: (itemId: number, quantity: number) => Promise<void>;
   isLoading: boolean;
@@ -67,14 +67,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const addToCart = async (productId: number) => {
     setIsLoading(true);
     try {
-      await fetch("/api/cart", {
+      const res = await fetch("/api/cart", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ sessionId: getSessionId(), productId }),
       });
       await fetchCart();
+      if (!res.ok) return false;
       setShowCartNotification(true);
       setTimeout(() => setShowCartNotification(false), 2500);
+      return true;
+    } catch {
+      return false;
     } finally {
       setIsLoading(false);
     }

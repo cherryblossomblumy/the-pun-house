@@ -129,21 +129,21 @@ export default function CartPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl p-4 shadow-md flex gap-4 items-center border-2 border-transparent hover:border-bubblegum transition-colors"
+              className="bg-white rounded-2xl p-4 shadow-md flex flex-wrap sm:flex-nowrap gap-x-4 gap-y-2 items-center border-2 border-transparent hover:border-bubblegum transition-colors"
             >
               <img
                 src={item.image}
                 alt={item.name}
-                className="w-24 h-24 rounded-xl object-cover flex-shrink-0"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl object-cover flex-shrink-0"
               />
-              <div className="flex-1 min-w-0">
+              <div className="flex-1 min-w-0 basis-[calc(100%-6rem)] sm:basis-0">
                 <h3
-                  className="font-bold text-retro-dark text-lg truncate"
+                  className="font-bold text-retro-dark text-base sm:text-lg leading-tight sm:truncate"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {item.name}
                 </h3>
-                <p className="text-sm text-gray-500 truncate">
+                <p className="hidden sm:block text-sm text-gray-500 truncate">
                   {item.tagline}
                 </p>
                 <p className="text-grape font-bold text-lg mt-1">
@@ -152,7 +152,7 @@ export default function CartPage() {
               </div>
 
               {/* Quantity Controls */}
-              <div className="flex items-center gap-2">
+              <div className="ml-auto flex items-center gap-2">
                 <button
                   onClick={() =>
                     item.quantity > 1
@@ -180,7 +180,7 @@ export default function CartPage() {
               <button
                 onClick={() => removeFromCart(item.id)}
                 disabled={isLoading}
-                className="text-gray-400 hover:text-coral transition-colors text-xl"
+                className="text-gray-600 hover:text-coral transition-colors text-xl"
                 aria-label="Remove item"
               >
                 ✕
@@ -239,8 +239,8 @@ export default function CartPage() {
   {checkoutLoading ? "Loading checkout..." : "💳 Checkout"}
 </button>
 
-            <p className="text-center text-xs text-gray-400 mt-3">
-              🔒 Secure checkout • 100% Pun Satisfaction Guarantee
+            <p className="text-center text-xs text-gray-600 mt-3">
+              🔒 Secure checkout
             </p>
 
             <Link
@@ -251,21 +251,6 @@ export default function CartPage() {
             </Link>
           </div>
         </div>
-      </div>
-
-      {/* Fun upsell */}
-      <div className="mt-12 bg-gradient-to-r from-sunshine/20 via-coral/20 to-bubblegum/20 rounded-3xl p-8 text-center border-2 border-sunshine/30">
-        <span className="text-4xl block mb-3">💡</span>
-        <h3
-          className="text-xl font-bold text-retro-dark mb-2"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          Pun Fact: Did you know?
-        </h3>
-        <p className="text-gray-600 max-w-lg mx-auto">
-          Studies show that people who give pun gifts are 73% more likely to be
-          remembered fondly. (We made that up, but it sounds right!) 😄
-        </p>
       </div>
     </div>
   );

@@ -25,7 +25,7 @@ export function ProductGallery({
         <img
           src={galleryImages[selectedImage]}
           alt={name}
-          className="w-full h-[400px] md:h-[500px] object-cover"
+          className="w-full aspect-square object-cover"
         />
       </div>
 

@@ -67,12 +67,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   return (
     <div>
       {/* Hero Banner */}
-      <section className="bg-gradient-to-r from-[#4c1d95] via-[#a3245f] to-[#1e4f8f] py-12 md:py-16 text-white text-center relative overflow-hidden">
+      <section className="bg-gradient-to-r from-[#4c1d95] via-[#a3245f] to-[#1e4f8f] py-8 md:py-16 text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-5 left-10 text-6xl animate-float">
+          <div className="hidden md:block absolute top-5 left-10 text-6xl animate-float">
             🛍️
           </div>
-          <div className="absolute bottom-5 right-10 text-6xl animate-float stagger-3">
+          <div className="hidden md:block absolute bottom-5 right-10 text-6xl animate-float stagger-3">
             🎁
           </div>
         </div>
@@ -135,7 +135,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}

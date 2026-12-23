@@ -20,12 +20,12 @@ function CheckoutSuccessContent() {
       </h1>
 
       <p className="text-lg text-gray-600 mb-8">
-        Thanks for your purchase! Your pun-tastic order is officially on its
-        way.
+        Thanks for your purchase! We&apos;ll email your tracking information
+        once it ships.
       </p>
 
       {sessionId && (
-        <p className="text-xs text-gray-400 mb-8 break-all">
+        <p className="text-xs text-gray-600 mb-8 break-all">
           Order reference: {sessionId}
         </p>
       )}

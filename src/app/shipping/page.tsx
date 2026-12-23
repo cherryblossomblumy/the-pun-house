@@ -89,6 +89,11 @@ export default function ShippingPage() {
           Good To Know
         </h2>
 
+        <p className="text-gray-700 leading-relaxed mb-3">
+          Standard U.S. shipping is <strong>$4.99</strong>, and it&apos;s free
+          on orders of $35 or more.
+        </p>
+
         <p className="text-gray-700 leading-relaxed">
           Holidays, high order volume, and carrier delays can occasionally
           add some extra time. We&apos;ll always send tracking once your

@@ -7,17 +7,20 @@ export function AddToCartButton({ productId }: { productId: number }) {
   const { addToCart } = useCart();
   const [adding, setAdding] = useState(false);
   const [added, setAdded] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleAdd = async () => {
     setAdding(true);
-    await addToCart(productId);
+    const ok = await addToCart(productId);
     setAdding(false);
+    setFailed(!ok);
+    if (!ok) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
 
   return (
-    <div className="flex gap-3">
+    <div className="flex flex-wrap gap-3">
       <button
         onClick={handleAdd}
         disabled={adding}
@@ -35,9 +38,10 @@ export function AddToCartButton({ productId }: { productId: number }) {
         ) : added ? (
           <span>✅ Added to Cart!</span>
         ) : (
-          <span>🛒 Add to Cart</span>
+          <span>Add to Cart</span>
         )}
       </button>
+      {failed && <p role="alert" className="w-full text-sm text-red-800">That didn&apos;t go into your cart. Please try again.</p>}
     </div>
   );
 }

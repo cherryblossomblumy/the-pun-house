@@ -14,11 +14,11 @@ export function Header() {
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-3xl md:text-4xl animate-wiggle inline-block">
+            <span className="text-2xl sm:text-3xl md:text-4xl animate-wiggle inline-block">
               🤣
             </span>
             <span
-              className="text-2xl md:text-3xl font-bold rainbow-text"
+              className="whitespace-nowrap text-xl sm:text-2xl md:text-3xl font-bold rainbow-text"
               style={{ fontFamily: "var(--font-display)" }}
             >
               The Pun House

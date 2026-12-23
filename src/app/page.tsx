@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { products, categories } from "@/db/schema";
-import { eq, and } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 
@@ -23,13 +23,10 @@ async function getFeaturedProducts() {
     })
     .from(products)
     .innerJoin(categories, eq(products.categoryId, categories.id))
-    .where(
-      and(
-        eq(products.featured, true),
-        eq(products.published, true)
-      )
-    )
-    .limit(8);
+    .where(eq(products.published, true))
+    // Picks marked featured come first, then things that can be bought today.
+    .orderBy(desc(products.featured), asc(products.notifyOnly), asc(products.id))
+    .limit(4);
 
   return results;
 }
@@ -76,6 +73,21 @@ export default async function HomePage() {
 
   return (
     <div>
+      {/* Moving pun banner */}
+      <div className="overflow-hidden bg-sunshine text-retro-dark py-2">
+        <div className="marquee-track">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+              {[...punLines, ...punLines].map((text, i) => (
+                <span key={i} className="whitespace-nowrap px-4 font-bold text-base md:text-lg" style={{ fontFamily: "var(--font-display)" }}>
+                  {text} <span aria-hidden="true" className="pl-6">•</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
@@ -95,16 +107,16 @@ export default async function HomePage() {
           <div className="absolute top-20 right-16 text-4xl animate-float stagger-2 opacity-60">
             🐝
           </div>
-          <div className="hidden md:block absolute bottom-20 left-20 text-4xl animate-float stagger-3 opacity-60">
+          <div className="hidden lg:block absolute bottom-20 left-20 text-4xl animate-float stagger-3 opacity-60">
             🥑
           </div>
-          <div className="hidden md:block absolute bottom-10 right-10 text-5xl animate-float stagger-4 opacity-60">
+          <div className="hidden lg:block absolute bottom-10 right-10 text-5xl animate-float stagger-4 opacity-60">
             🦕
           </div>
-          <div className="hidden md:block absolute top-32 left-1/4 text-3xl animate-float stagger-5 opacity-50">
+          <div className="hidden lg:block absolute top-32 left-1/4 text-3xl animate-float stagger-5 opacity-50">
             ⭐
           </div>
-          <div className="hidden md:block absolute bottom-32 right-1/4 text-3xl animate-float stagger-1 opacity-50">
+          <div className="hidden lg:block absolute bottom-32 right-1/4 text-3xl animate-float stagger-1 opacity-50">
             🌈
           </div>
 
@@ -154,47 +166,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Moving pun banner */}
-      <div className="overflow-hidden bg-sunshine text-retro-dark py-3">
-        <div className="marquee-track">
-          {[0, 1].map((half) => (
-            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
-              {[...punLines, ...punLines].map((text, i) => (
-                <span key={i} className="whitespace-nowrap px-4 font-bold text-lg" style={{ fontFamily: "var(--font-display)" }}>
-                  {text} <span aria-hidden="true" className="pl-6">•</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Sliding product photos */}
-      <section className="overflow-hidden py-5" aria-label="A peek at the shop">
-        <div className="marquee-track marquee-photos">
-          {[0, 1].map((half) => (
-            <div key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1}>
-              {slides.map((item) => (
-                <Link key={item.slug} href={`/product/${item.slug}`} tabIndex={half === 1 ? -1 : undefined} className="block shrink-0">
-                  <img src={item.image} alt={item.name} width={220} height={220} className="h-40 w-40 md:h-56 md:w-56 rounded-2xl object-cover shadow-md" />
-                </Link>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* Trust Badges */}
       <section className="bg-white border-y-4 border-sunshine">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+          <div className="mx-auto grid w-fit gap-3 text-left sm:w-auto sm:grid-cols-3">
             {[
               { emoji: "🚚", text: "Free Shipping $35+" },
               { emoji: "😂", text: "100% Pun Guaranteed" },
               { emoji: "📦", text: "Made to Order" },
-              { emoji: "💚", text: "Eco-Friendly Materials" },
             ].map((badge, i) => (
-              <div key={i} className="flex items-center justify-center gap-2">
+              <div key={i} className="flex items-center gap-2 sm:justify-center">
                 <span className="text-2xl">{badge.emoji}</span>
                 <span className="font-bold text-sm text-retro-dark">
                   {badge.text}
@@ -220,28 +201,43 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {allCategories.map((cat, i) => (
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}
-              className={`product-card bg-white rounded-2xl p-6 text-center shadow-md border-2 border-transparent hover:border-bubblegum group stagger-${i + 1}`}
+              className={`product-card bg-white rounded-2xl px-1 py-4 sm:p-6 text-center shadow-md border-2 border-transparent hover:border-bubblegum group stagger-${i + 1}`}
             >
-              <span className="text-5xl block mb-3 group-hover:scale-125 transition-transform">
+              <span className="text-4xl sm:text-5xl block mb-2 sm:mb-3 group-hover:scale-125 transition-transform">
                 {cat.emoji}
               </span>
 
               <h3
-                className="font-bold text-lg text-retro-dark"
+                className="font-bold text-sm sm:text-lg text-retro-dark"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {cat.name}
               </h3>
 
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="hidden sm:block text-sm text-gray-600 mt-1">
                 {cat.description}
               </p>
             </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Sliding product photos */}
+      <section className="overflow-hidden py-5" aria-label="A peek at the shop">
+        <div className="marquee-track marquee-photos">
+          {[0, 1].map((half) => (
+            <div key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1}>
+              {slides.map((item) => (
+                <Link key={item.slug} href={`/product/${item.slug}`} tabIndex={half === 1 ? -1 : undefined} className="block shrink-0">
+                  <img src={item.image} alt={item.name} width={220} height={220} className="h-40 w-40 md:h-56 md:w-56 rounded-2xl object-cover shadow-md" />
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
       </section>
@@ -258,11 +254,11 @@ export default async function HomePage() {
             </h2>
 
             <p className="text-gray-500 mt-2 text-lg">
-              Our most pun-derful picks, handpicked for you!
+              A few puns to get you started.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {featuredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -296,20 +292,20 @@ export default async function HomePage() {
       {/* Fun CTA Banner */}
       <section className="bg-gradient-to-r from-sunshine via-coral to-bubblegum py-16 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-5 left-10 text-8xl rotate-12">
+          <div className="hidden md:block absolute top-5 left-10 text-8xl rotate-12">
             🎈
           </div>
 
-          <div className="absolute bottom-5 right-10 text-8xl -rotate-12">
+          <div className="hidden md:block absolute bottom-5 right-10 text-8xl -rotate-12">
             🎉
           </div>
 
-          <div className="absolute top-10 right-1/3 text-6xl rotate-45">
+          <div className="hidden md:block absolute top-10 right-1/3 text-6xl rotate-45">
             ⭐
           </div>
         </div>
 
-        <div className="relative max-w-4xl mx-auto px-4 text-center text-white">
+        <div className="relative max-w-4xl mx-auto px-4 text-center text-retro-dark">
           <h2
             className="text-3xl md:text-5xl font-bold mb-4"
             style={{ fontFamily: "var(--font-display)" }}
@@ -317,7 +313,7 @@ export default async function HomePage() {
             Warning: Puns May Cause Excessive Groaning 😆
           </h2>
 
-          <p className="text-lg md:text-xl mb-8 text-white/90">
+          <p className="text-lg md:text-xl font-semibold mb-8">
             Side effects include uncontrollable laughter, eye-rolling, and the
             urge to share with friends. Shop responsibly!
           </p>
