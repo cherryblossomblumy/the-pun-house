@@ -42,7 +42,8 @@ export default function ShippingPage() {
           <p className="text-gray-700 leading-relaxed">
             Your order is made to order, because we don&apos;t believe in
             one-size-fits-all fun. Production takes{" "}
-            <strong>2–4 business days</strong>.
+            <strong>2–4 business days</strong>. That&apos;s time to
+            make it. Shipping time is extra.
           </p>
         </div>
 

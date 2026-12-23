@@ -51,6 +51,15 @@ try {
     if (live.rows[0].n !== 13) throw new Error("apparel listings incomplete: " + live.rows[0].n);
     await client.query("COMMIT");
     console.log("notify release: apparel added " + added);
+    // NY and Virginia tees wait on size and color options. Runs once, so a later change in admin sticks.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const hold = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('tees-notify-2026-12-23','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (hold.rowCount) {
+      const held = await client.query("UPDATE products SET notify_only=true WHERE slug IN ('ny-state-of-mind-tee','virginia-is-for-lovers-tee') AND NOT notify_only");
+      console.log("notify release: tees held " + held.rowCount);
+    }
+    await client.query("COMMIT");
   } else {
     throw new Error("unknown mode");
   }

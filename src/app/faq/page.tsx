@@ -18,12 +18,12 @@ const faqs = [
   {
     question: "How long does it take to make my order?",
     answer:
-      "Production typically takes 2–4 business days. After production, your order is shipped and you’ll receive tracking information by email.",
+      "Production, the time it takes to make your order, is typically 2–4 business days. That does not include shipping. Once your order ships, you’ll receive tracking information by email.",
   },
   {
     question: "How long does shipping take?",
     answer:
-      "Standard U.S. delivery typically takes a few additional business days after production. Holidays, high order volume, and carrier delays can occasionally add extra time.",
+      "Shipping time is on top of the 2–4 business days of production. Standard U.S. delivery typically takes a few additional business days. Holidays, high order volume, and carrier delays can occasionally add extra time.",
   },
   {
     question: "Do you ship outside the U.S.?",
