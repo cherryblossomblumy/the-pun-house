@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { orders, orderItems } from "@/db/schema";
 import { choiceLabel } from "@/lib/options";
+import { escapeHtml } from "@/lib/escape";
 import { desc, eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
@@ -265,7 +266,7 @@ export async function PATCH(request: Request) {
       (item) => `
         <tr>
           <td style="padding: 8px 0; border-bottom: 1px solid #eee;">
-            ${item.name}${item.size || item.color ? ` (${choiceLabel(item.size, item.color)})` : ""}
+            ${escapeHtml(item.name)}${item.size || item.color ? ` (${escapeHtml(choiceLabel(item.size, item.color))})` : ""}
           </td>
           <td style="padding: 8px 0; border-bottom: 1px solid #eee; text-align: center;">
             ${item.quantity}
@@ -326,7 +327,7 @@ export async function PATCH(request: Request) {
 
   <!-- Greeting -->
   <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: #292323;">
-    Hi ${customerName}!
+    Hi ${escapeHtml(customerName)}!
   </p>
 
   <p style="margin: 0 0 26px; font-size: 17px; line-height: 1.6; color: #292323;">
@@ -345,7 +346,7 @@ export async function PATCH(request: Request) {
     </p>
 
     <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #555555; word-break: break-word;">
-      <strong style="color: #292323;">Tracking Number:</strong> ${trackingNumber}
+      <strong style="color: #292323;">Tracking Number:</strong> ${escapeHtml(trackingNumber)}
     </p>
 
   </div>

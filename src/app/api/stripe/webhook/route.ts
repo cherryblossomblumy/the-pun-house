@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { cartItems, orderItems, orders, products } from "@/db/schema";
 import { eq, and, inArray, sql } from "drizzle-orm";
 import { choiceLabel } from "@/lib/options";
+import { escapeHtml } from "@/lib/escape";
 
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 const webhookSecretValue = process.env.STRIPE_WEBHOOK_SECRET;
@@ -87,7 +88,8 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await db.transaction(async (tx) => {
-      // Stripe may send the same event more than once.
+      // Stripe may send the same event more than once, even at the same moment.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${session.id}))`);
       const existingOrder = await tx
         .select({ id: orders.id })
         .from(orders)
@@ -258,7 +260,7 @@ export async function POST(request: NextRequest) {
       price: string;
       choice: string;
     }) =>
-      `<li>${item.name}${item.choice ? ` <strong>(${item.choice})</strong>` : ""} × ${item.quantity} — $${(
+      `<li>${escapeHtml(item.name)}${item.choice ? ` <strong>(${escapeHtml(item.choice)})</strong>` : ""} × ${item.quantity} — $${(
         Number(item.price) * item.quantity
       ).toFixed(2)}</li>`
   )
@@ -283,28 +285,22 @@ export async function POST(request: NextRequest) {
 
   <h3>Customer</h3>
   <p>
-    <strong>Name:</strong> ${result.customerName ?? "Not provided"}<br />
-    <strong>Email:</strong> ${
-      result.customerEmail ?? "Not provided"
-    }<br />
-    <strong>Phone:</strong> ${
-      result.customerPhone ?? "Not provided"
-    }
+    <strong>Name:</strong> ${escapeHtml(result.customerName ?? "Not provided")}<br />
+    <strong>Email:</strong> ${escapeHtml(result.customerEmail ?? "Not provided")}<br />
+    <strong>Phone:</strong> ${escapeHtml(result.customerPhone ?? "Not provided")}
   </p>
 
   <h3>Ship To</h3>
   <p>
-    ${result.customerName ?? "Not provided"}<br />
-    ${result.shippingAddress?.line1 ?? ""}<br />
+    ${escapeHtml(result.customerName ?? "Not provided")}<br />
+    ${escapeHtml(result.shippingAddress?.line1 ?? "")}<br />
     ${
       result.shippingAddress?.line2
-        ? `${result.shippingAddress.line2}<br />`
+        ? `${escapeHtml(result.shippingAddress.line2)}<br />`
         : ""
     }
-    ${result.shippingAddress?.city ?? ""}, ${
-      result.shippingAddress?.state ?? ""
-    } ${result.shippingAddress?.postal_code ?? ""}<br />
-    ${result.shippingAddress?.country ?? ""}
+    ${escapeHtml(result.shippingAddress?.city ?? "")}, ${escapeHtml(result.shippingAddress?.state ?? "")} ${escapeHtml(result.shippingAddress?.postal_code ?? "")}<br />
+    ${escapeHtml(result.shippingAddress?.country ?? "")}
   </p>
 
   <h3>Items</h3>

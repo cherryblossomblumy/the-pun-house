@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { sessionId } = body;
 
-    if (!sessionId) {
+    if (typeof sessionId !== "string" || !sessionId || sessionId.length > 100) {
       return NextResponse.json(
         { error: "Missing sessionId" },
         { status: 400 }
@@ -68,6 +68,9 @@ export async function POST(request: NextRequest) {
     for (const item of items) item.price = unitPrice(item.price, item.options, item.size).toFixed(2);
 
     for (const item of items) {
+      if (!Number.isInteger(item.quantity) || item.quantity < 1) {
+        return NextResponse.json({ error: "Please refresh your cart and try again." }, { status: 400 });
+      }
       if (item.quantity > item.stockCount) {
         return NextResponse.json(
           {

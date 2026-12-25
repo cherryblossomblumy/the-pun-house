@@ -1,5 +1,6 @@
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
+import { clearLoginAttempts, takeLoginAttempt } from "@/lib/loginLimit";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -8,7 +9,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: {},
         password: {},
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const email = credentials?.email;
         const password = credentials?.password;
 
@@ -19,12 +20,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           return null;
         }
 
+        const ip = (request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown").trim().slice(0, 64);
+        if (!(await takeLoginAttempt(ip))) {
+          return null;
+        }
+
         if (
           email !== process.env.ADMIN_EMAIL ||
           password !== process.env.ADMIN_PASSWORD
         ) {
           return null;
         }
+
+        await clearLoginAttempts(ip);
 
         return {
           id: "admin",

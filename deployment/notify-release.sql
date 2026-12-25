@@ -102,3 +102,10 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION publish_pun_notify_catalog(varchar,text) FROM PUBLIC;
 COMMIT;
+
+-- Failed admin sign-ins, for the lockout.
+CREATE TABLE IF NOT EXISTS login_attempts (
+  id serial PRIMARY KEY,
+  ip varchar(64) NOT NULL,
+  attempted_at timestamp NOT NULL DEFAULT now()
+);
