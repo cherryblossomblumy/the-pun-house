@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { put } from "@vercel/blob";
+import { imageType } from "@/lib/imageType";
 
 export async function POST(request: NextRequest) {
     const session = await auth();
@@ -29,26 +30,18 @@ export async function POST(request: NextRequest) {
   );
 }
 
-    const allowedTypes = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-];
+    const type = imageType(new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+    if (!type) {
+      return NextResponse.json(
+        { error: "Please upload a JPG, PNG, WEBP, or GIF image." },
+        { status: 400 }
+      );
+    }
 
-if (!allowedTypes.includes(file.type)) {
-  return NextResponse.json(
-    { error: "Please upload a JPG, PNG, WEBP, or GIF image." },
-    { status: 400 }
-  );
-}
-
-    const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
-const filename = `products/${crypto.randomUUID()}.${extension}`;
-
-const blob = await put(filename, file, {
-  access: "public",
-});
+    const blob = await put(`products/${crypto.randomUUID()}.${type.ext}`, file, {
+      access: "public",
+      contentType: type.mime,
+    });
 
     return NextResponse.json({ url: blob.url });
   } catch (error) {

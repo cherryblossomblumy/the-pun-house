@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
   const body = await request.json();
   const { sessionId, productId, size, color } = body;
 
-  if (!sessionId || !productId) {
+  if (typeof sessionId !== "string" || sessionId.length > 100 || !Number.isInteger(Number(productId)) || Number(productId) < 1) {
     return NextResponse.json(
       { error: "Missing fields" },
       { status: 400 }
@@ -123,7 +123,7 @@ export async function PATCH(request: NextRequest) {
   const body = await request.json();
   const { itemId, quantity, sessionId } = body;
 
-  if (!itemId || !sessionId || quantity < 1) {
+  if (!Number.isInteger(itemId) || typeof sessionId !== "string" || !Number.isInteger(quantity) || quantity < 1 || quantity > 99) {
     return NextResponse.json({ error: "Invalid" }, { status: 400 });
   }
 

@@ -25,7 +25,7 @@ export default function AdminLoginPage() {
     });
 
     if (result?.error) {
-      setError("Invalid email or password.");
+      setError("Couldn't sign in. Check your email and password. After 5 tries, wait 15 minutes.");
       setLoading(false);
       return;
     }
