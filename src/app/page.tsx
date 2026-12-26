@@ -125,7 +125,7 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-5 py-16">
         <div className="mb-6 flex items-end justify-between gap-4">
-          <h2 className="text-3xl font-extrabold md:text-5xl" style={display}>Fan favorites</h2>
+          <h2 className="text-3xl font-extrabold md:text-5xl" style={display}>Featured puns</h2>
           <Link href="/shop" className="whitespace-nowrap font-bold underline underline-offset-4">View all</Link>
         </div>
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
@@ -156,7 +156,7 @@ export default async function HomePage() {
       <section className="mx-auto mt-6 max-w-7xl px-5">
         <div className="rounded-[2rem] bg-grape px-6 py-14 text-center text-white">
           <h2 className="text-3xl font-extrabold md:text-5xl" style={display}>Warning: may cause excessive groaning.</h2>
-          <p className="font-hand mt-3 text-3xl text-sunshine">shop responsibly</p>
+          <p className="font-hand mt-3 text-3xl text-sunshine">shop responsibly 😆</p>
           <Link href="/shop" className="btn-fun mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-7 font-bold text-retro-dark">I accept the risk <Arrow className="h-5 w-5" /></Link>
         </div>
       </section>
