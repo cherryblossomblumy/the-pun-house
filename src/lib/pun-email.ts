@@ -41,7 +41,7 @@ async function send(to: string, token: string, subject: string, heading: string,
 
 export const sendWelcome = (to: string, token: string, day: string) =>
   send(to, token, "You're in. Brace yourself.", "Welcome to the pun of the day.",
-    ["Thanks for signing up. We'll send your daily puns to this address.", "Groaning is allowed. Encouraged, even."],
+    ["You're on the list for our daily puns.", "Groaning is allowed. Encouraged, even."],
     `pun-welcome-${token}-${day}`);
 
 export const sendDailyPun = (to: string, token: string, index: number, day: string) =>
