@@ -35,18 +35,17 @@ export function ProductGallery({
   return (
     <div className="relative">
       {flip ? (
-        // A real card: hover with a mouse, or tap, to open it.
+        // A real card: click, tap or use the arrow keys to open it. Hovering leaves the front showing.
         <div style={{ perspective: "1400px" }}>
           <button type="button" aria-pressed={open} aria-label={open ? "Close the card" : "Open the card"}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse") setSelectedImage(1); }}
-            onPointerLeave={(e) => { if (e.pointerType === "mouse") setSelectedImage(0); }}
-            onClick={(e) => { const pointer = (e.nativeEvent as PointerEvent).pointerType; if (pointer !== "mouse") setSelectedImage(open ? 0 : 1); }}
+            onClick={() => setSelectedImage(open ? 0 : 1)}
+            onKeyDown={(e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); setSelectedImage(open ? 0 : 1); } }}
             className="relative block aspect-square w-full cursor-pointer rounded-3xl transition-transform duration-700 motion-reduce:transition-none"
             style={{ transformStyle: "preserve-3d", transform: open ? "rotateY(180deg)" : "none" }}>
             <img src={galleryImages[0]} alt={name} className="absolute inset-0 h-full w-full rounded-3xl object-cover" style={{ backfaceVisibility: "hidden" }} />
             <img src={galleryImages[1]} alt={`${name}, inside`} className="absolute inset-0 h-full w-full rounded-3xl object-cover" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }} />
           </button>
-          <p className="mt-2 text-center text-2xl text-grape font-hand">{open ? "that's the inside" : <><span className="hidden [@media(hover:hover)]:inline">hover</span><span className="[@media(hover:hover)]:hidden">tap</span> to open the card</>}</p>
+          <p className="mt-2 text-center text-2xl text-grape font-hand">{open ? "that's the inside" : <><span className="hidden [@media(hover:hover)]:inline">click</span><span className="[@media(hover:hover)]:hidden">tap</span> to open the card</>}</p>
         </div>
       ) : (
       <div className="bg-cream rounded-3xl overflow-hidden">
