@@ -109,6 +109,16 @@ try {
       }
     }
     await client.query("COMMIT");
+    // Drop the sign-off line from every listing. Runs once, so later admin edits stick.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const signoff = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('signoff-line-2026-12-26','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (signoff.rowCount) {
+      const cleared = await client.query("UPDATE products SET description = rtrim(replace(description, $1, ''), E' \\n\\r\\t') WHERE strpos(description, $1) > 0",
+        ["The more we smile, the more those around us do too."]);
+      console.log("notify release: sign-off line removed from " + cleared.rowCount);
+    }
+    await client.query("COMMIT");
   } else {
     throw new Error("unknown mode");
   }
