@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { db } from "@/db";
 import { contactMessages } from "@/db/schema";
 import { eq, gte, sql } from "drizzle-orm";
+import { looksLikeBot } from "@/lib/spam";
 
 // Saves the message first, then alerts the shop owner. Nothing goes to the sender.
 const headers={"Cache-Control":"no-store"};
@@ -16,13 +17,14 @@ export async function POST(request:NextRequest) {
   let data: unknown;
   try {data=await request.json();}catch{return result(400,"Please try again.");}
   if (!data || typeof data!=="object") return result(400,"Please fill in the form.");
-  const {name:rawName,email:raw,message:rawMessage,website}=data as Record<string,unknown>;
+  const {name:rawName,email:raw,message:rawMessage,website,elapsed}=data as Record<string,unknown>;
   const email=typeof raw==="string"?raw.trim().toLowerCase():"";
   const name=typeof rawName==="string"?rawName.replace(/\p{C}/gu,"").trim().slice(0,80)||null:null;
   const message=typeof rawMessage==="string"?rawMessage.replace(/\0/g,"").trim():"";
   if (email.length>254 || !/^[^\s@<>]+@[^\s@<>.]+(?:\.[^\s@<>.]+)+$/.test(email) || (website!==undefined && website!=="" && website!==null))
     return result(400,"Enter a valid email address.");
   if (!message || message.length>3000) return result(400,"Write a message of up to 3,000 characters.");
+  if (looksLikeBot(name,email,message,elapsed)) return result(400,"That didn’t go through. Write a short sentence and try again, or email ruby@thepunhouse.com.");
   let id:number;
   try {
     const [recent]=await db.select({n:sql<number>`count(*)::int`}).from(contactMessages)
