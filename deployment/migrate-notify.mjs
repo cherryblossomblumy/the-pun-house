@@ -119,6 +119,16 @@ try {
       console.log("notify release: sign-off line removed from " + cleared.rowCount);
     }
     await client.query("COMMIT");
+    // Blank-inside cards let the open photo show it. Runs once.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const blank = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('blank-note-2026-12-26','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (blank.rowCount) {
+      const cleared = await client.query("UPDATE products SET description = replace(description, $1, '') WHERE slug='better-than-a-hole-in-one'",
+        [" The inside is blank, so that part's up to you."]);
+      console.log("notify release: blank note removed from " + cleared.rowCount);
+    }
+    await client.query("COMMIT");
   } else {
     throw new Error("unknown mode");
   }
