@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         </p>
 
         <p className="text-sm text-gray-500 mt-3">
-          Last updated: September 29, 2026
+          Last updated: December 26, 2026
         </p>
       </div>
 
