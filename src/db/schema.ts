@@ -144,5 +144,10 @@ export const contactMessages = pgTable("contact_messages", {
 export const punOfDaySignups = pgTable("pun_of_day_signups", {
   id: serial("id").primaryKey(),
   email: varchar("email",{length:254}).notNull().unique(),
+  token: varchar("token",{length:40}).notNull().unique(),
   signedUpAt: timestamp("signed_up_at").defaultNow().notNull(),
+  welcomeSentAt: timestamp("welcome_sent_at"),
+  unsubscribedAt: timestamp("unsubscribed_at"),
+  sentCount: integer("sent_count").notNull().default(0),
+  lastSentOn: varchar("last_sent_on",{length:10}),
 });

@@ -40,7 +40,12 @@ CREATE TABLE IF NOT EXISTS contact_messages (
 CREATE TABLE IF NOT EXISTS pun_of_day_signups (
   id serial PRIMARY KEY,
   email varchar(254) NOT NULL UNIQUE,
-  signed_up_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC')
+  token varchar(40) NOT NULL UNIQUE,
+  signed_up_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC'),
+  welcome_sent_at timestamp,
+  unsubscribed_at timestamp,
+  sent_count integer NOT NULL DEFAULT 0,
+  last_sent_on varchar(10)
 );
 CREATE TABLE IF NOT EXISTS newsletter_signups (
   id serial PRIMARY KEY,
