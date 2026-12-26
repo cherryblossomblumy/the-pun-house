@@ -225,6 +225,7 @@ export default async function ProductPage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {/* Product Gallery */}
           <ProductGallery
+            card={product.categorySlug === "greeting-cards"}
             images={productImages}
             name={product.name}
             bestSeller={product.bestSeller}

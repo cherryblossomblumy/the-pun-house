@@ -1,0 +1,31 @@
+{
+ "can-i-get-a-putt-putt-tee": {
+  "detail": "/apparel/can-i-get-a-putt-putt-tee-detail.jpg"
+ },
+ "some-people-find-me-cheesy-tee": {
+  "detail": "/apparel/some-people-find-me-cheesy-tee-detail.jpg"
+ },
+ "this-is-how-i-roll-tee": {
+  "detail": "/apparel/this-is-how-i-roll-tee-detail.jpg"
+ },
+ "friend-of-wine-tee": {
+  "detail": "/apparel/friend-of-wine-tee-detail.jpg"
+ },
+ "stay-pawsitive-tee": {
+  "detail": "/apparel/stay-pawsitive-tee-detail.jpg"
+ },
+ "take-me-home-rocky-road-tee": {
+  "detail": "/apparel/take-me-home-rocky-road-tee-detail.jpg"
+ },
+ "sundae-funday-tee": {
+  "detail": "/apparel/sundae-funday-tee-detail.jpg"
+ },
+ "ny-state-of-mind-tee": {
+  "main": "/apparel/ny-state-of-mind-tee-flat.jpg",
+  "detail": "/apparel/ny-state-of-mind-tee-detail.jpg"
+ },
+ "virginia-is-for-lovers-tee": {
+  "main": "/apparel/virginia-is-for-lovers-tee-flat.jpg",
+  "detail": "/apparel/virginia-is-for-lovers-tee-detail.jpg"
+ }
+}

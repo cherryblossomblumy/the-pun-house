@@ -9,6 +9,7 @@ import { reviews } from "@/lib/reviews";
 import { occasions } from "@/lib/occasions";
 import { buyableCards } from "@/lib/cards";
 import { hasOptions } from "@/lib/options";
+import { PunOfTheDay } from "@/components/PunOfTheDay";
 import { PunCards } from "@/components/PunCards";
 import { Arrow, Truck, Pencil, Heart } from "@/components/Icons";
 
@@ -68,7 +69,7 @@ export default async function HomePage() {
     buyableCards(),
   ]);
   const bySlug = new Map(all.map((p) => [p.slug, p]));
-  const hero = ["my-one-cannoli", "love-at-first-strike", "you-pickle-my-fancy", "hap-brie-birthday", "olive-you"]
+  const hero = ["let-s-shellebrate", "you-re-all-that-and-dim-sum", "thanks-fur-everything", "hope-your-birthday-is-lei-d-back", "crabsolutely"]
     .flatMap((slug) => { const p = bySlug.get(slug); return p && p.images[1] ? [{ slug, name: p.name, front: p.images[0], inside: p.images[1] }] : []; });
   const display = { fontFamily: "var(--font-display)" };
   const occasionArt: Record<string, string> = { valentines: "olive-you", birthday: "hap-brie-birthday", anniversary: "love-at-first-strike", "thank-you": "thanks-fur-everything", "just-because": "sorry-i-lost-my-tempura" };
@@ -152,6 +153,8 @@ export default async function HomePage() {
       {cards.length >= 5 && <CardFivePack cards={cards} />}
 
       <Reviews reviews={reviews} heading="What our Etsy buyers say" />
+
+      <PunOfTheDay />
 
       <section className="mx-auto mt-6 max-w-7xl px-5">
         <div className="rounded-[2rem] bg-grape px-6 py-14 text-center text-white">

@@ -37,6 +37,11 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   emailed boolean NOT NULL DEFAULT false,
   received_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC')
 );
+CREATE TABLE IF NOT EXISTS pun_of_day_signups (
+  id serial PRIMARY KEY,
+  email varchar(254) NOT NULL UNIQUE,
+  signed_up_at timestamp NOT NULL DEFAULT (now() AT TIME ZONE 'UTC')
+);
 CREATE TABLE IF NOT EXISTS newsletter_signups (
   id serial PRIMARY KEY,
   email varchar(254) NOT NULL UNIQUE,

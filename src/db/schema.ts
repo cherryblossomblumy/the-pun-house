@@ -140,3 +140,9 @@ export const contactMessages = pgTable("contact_messages", {
   emailed: boolean("emailed").notNull().default(false),
   receivedAt: timestamp("received_at").defaultNow().notNull(),
 });
+
+export const punOfDaySignups = pgTable("pun_of_day_signups", {
+  id: serial("id").primaryKey(),
+  email: varchar("email",{length:254}).notNull().unique(),
+  signedUpAt: timestamp("signed_up_at").defaultNow().notNull(),
+});

@@ -95,6 +95,20 @@ try {
       console.log("notify release: valentine cards added " + added);
     }
     await client.query("COMMIT");
+    // Clearer tee photos: matching flat lay for NY and Virginia, and a close-up of each print. Runs once.
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(19062245)");
+    const photos = await client.query("INSERT INTO catalog_releases(id,draft,cap,published_at) VALUES('tee-photos-2026-12-26','[]'::jsonb,1,now()) ON CONFLICT (id) DO NOTHING");
+    if (photos.rowCount) {
+      for (const [slug, p] of Object.entries(JSON.parse(readFileSync(new URL("tee-photos.json", here), "utf8")))) {
+        const row = (await client.query("SELECT image, images FROM products WHERE slug=$1", [slug])).rows[0];
+        if (!row) continue;
+        const main = p.main ?? row.image;
+        const rest = (row.images?.length ? row.images : [row.image]).filter((i) => i !== main && i !== p.detail);
+        await client.query("UPDATE products SET image=$2, images=$3::jsonb WHERE slug=$1", [slug, main, JSON.stringify([main, p.detail, ...rest])]);
+      }
+    }
+    await client.query("COMMIT");
   } else {
     throw new Error("unknown mode");
   }
