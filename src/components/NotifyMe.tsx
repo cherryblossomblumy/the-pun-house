@@ -15,7 +15,7 @@ export function NotifyMe({slug}: {slug:string}) {
     }catch(reason){setError(reason instanceof Error?reason.message:"We couldn’t save your request. Please try again.");}finally{setSaving(false);}
   }
   return <section className="space-y-3" aria-label="Availability alerts">
-    {!open && <button type="button" aria-expanded={false} aria-controls={id} onClick={()=>{setOpen(true);requestAnimationFrame(()=>input.current?.focus());}} className="btn-fun bg-gradient-to-r from-bubblegum to-grape text-white rounded-2xl px-6 py-4 w-full font-bold">Notify me</button>}
+    {!open && <button type="button" aria-expanded={false} aria-controls={id} onClick={()=>{setOpen(true);requestAnimationFrame(()=>input.current?.focus());}} className="btn-fun bg-retro-dark text-white rounded-2xl px-6 py-4 w-full font-bold">Notify me</button>}
     {open && !done && <form id={id} onSubmit={submit} className="space-y-3 rounded-2xl border border-grape/20 bg-white p-4">
       <label htmlFor={`${id}-name`} className="block font-bold">First name <span className="font-normal text-gray-500">(optional)</span></label>
       <input id={`${id}-name`} type="text" name="firstName" maxLength={60} autoComplete="given-name" className="w-full rounded-lg border p-3" />

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useCart } from "@/components/CartProvider";
 import Link from "next/link";
+import { Bag } from "@/components/Icons";
 import { choiceLabel } from "@/lib/options";
 
 export default function CartPage() {
@@ -69,7 +70,7 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <span className="text-8xl block mb-6 animate-float">🛒</span>
+        <Bag className="mx-auto mb-6 h-20 w-20 text-bubblegum" />
         <h1
           className="text-3xl md:text-4xl font-bold text-retro-dark mb-4"
           style={{ fontFamily: "var(--font-display)" }}
@@ -81,10 +82,10 @@ export default function CartPage() {
         </p>
         <Link
           href="/shop"
-          className="btn-fun inline-flex items-center gap-2 bg-gradient-to-r from-bubblegum to-grape text-white font-bold text-xl px-10 py-5 rounded-full shadow-xl"
+          className="btn-fun inline-flex items-center gap-2 bg-retro-dark text-white font-bold text-xl px-10 py-5 rounded-full shadow-xl"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          🛍️ Start Shopping
+          Start Shopping
         </Link>
       </div>
     );
@@ -96,7 +97,7 @@ export default function CartPage() {
         className="text-3xl md:text-4xl font-bold text-retro-dark mb-2 text-center"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        🛒 Your Pun Cart
+        Your Pun Cart
       </h1>
       <p className="text-gray-500 text-center mb-8">
         {totalItems} {totalItems === 1 ? "item" : "items"} of pure pun-ness
@@ -107,7 +108,7 @@ export default function CartPage() {
         {remaining > 0 ? (
           <>
             <p className="text-sm font-semibold text-retro-dark mb-2">
-              🚚 Add <span className="text-bubblegum">${remaining.toFixed(2)}</span> more
+              Add <span className="text-bubblegum">${remaining.toFixed(2)}</span> more
               for FREE shipping!
             </p>
             <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
@@ -119,7 +120,7 @@ export default function CartPage() {
           </>
         ) : (
           <p className="text-sm font-bold text-mint flex items-center gap-2">
-            🎉 You&apos;ve unlocked FREE shipping! You&apos;re pun-stoppable!
+            You&apos;ve unlocked FREE shipping! You&apos;re pun-stoppable!
           </p>
         )}
       </div>
@@ -200,7 +201,7 @@ export default function CartPage() {
               className="text-xl font-bold text-retro-dark mb-4"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              📝 Order Summary
+              Order Summary
             </h2>
 
             <div className="space-y-3 text-sm">
@@ -211,7 +212,7 @@ export default function CartPage() {
               <div className="flex justify-between">
                 <span className="text-gray-500">Shipping</span>
                 <span className="font-bold text-mint">
-                  {remaining <= 0 ? "FREE! 🎉" : "$4.99"}
+                  {remaining <= 0 ? "FREE! " : "$4.99"}
                 </span>
               </div>
               <div className="border-t-2 border-dashed border-gray-200 pt-3 flex justify-between">
@@ -237,14 +238,14 @@ export default function CartPage() {
 <button
   onClick={handleCheckout}
   disabled={checkoutLoading}
-  className="btn-fun w-full mt-6 bg-gradient-to-r from-bubblegum to-grape text-white font-bold text-lg py-4 rounded-2xl shadow-xl disabled:opacity-60"
+  className="btn-fun w-full mt-6 bg-retro-dark text-white font-bold text-lg py-4 rounded-2xl shadow-xl disabled:opacity-60"
   style={{ fontFamily: "var(--font-display)" }}
 >
-  {checkoutLoading ? "Loading checkout..." : "💳 Checkout"}
+  {checkoutLoading ? "Loading checkout..." : "Checkout"}
 </button>
 
             <p className="text-center text-xs text-gray-600 mt-3">
-              🔒 Secure checkout
+              Secure checkout
             </p>
 
             <Link

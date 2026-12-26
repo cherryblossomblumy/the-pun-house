@@ -13,7 +13,7 @@ export function ContactForm() {
       setDone(true);
     }catch(reason){setError(reason instanceof Error?reason.message:"We couldn’t send your message. Please try again.");}finally{setSaving(false);}
   }
-  if (done) return <p role="status" className="rounded-xl bg-cream p-4 font-bold text-retro-dark">Got it! Your message is in. 💌</p>;
+  if (done) return <p role="status" className="rounded-xl bg-cream p-4 font-bold text-retro-dark">Got it! Your message is in. </p>;
   return <form onSubmit={submit} className="space-y-3">
     <label className="block font-bold text-retro-dark">Name <span className="font-normal text-gray-500">(optional)</span>
       <input name="name" maxLength={80} autoComplete="name" className="mt-1 w-full rounded-lg border p-3 font-normal" /></label>

@@ -30,7 +30,7 @@ export function ProductGallery({
 
   return (
     <div className="relative">
-      <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-4 border-transparent hover:border-bubblegum transition-colors animate-rainbow-border">
+      <div className="bg-cream rounded-3xl overflow-hidden">
         <img
           src={galleryImages[selectedImage]}
           alt={name}
@@ -65,7 +65,7 @@ export function ProductGallery({
       <div className="absolute top-4 left-4 flex flex-col gap-2">
         {discount > 0 && (
           <span className="sale-badge bg-gradient-to-r from-bubblegum to-grape text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-lg">
-            💥 Save {discount}%!
+            Save {discount}%!
           </span>
         )}
       </div>

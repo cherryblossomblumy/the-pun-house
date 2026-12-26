@@ -1,33 +1,18 @@
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import Link from "next/link";
+import { House } from "./Icons";
 
 export function Footer() {
   return (
     <footer className="bg-retro-dark text-white mt-16">
-      {/* Fun wave divider */}
-      <div className="relative -mt-1">
-        <svg
-          viewBox="0 0 1440 100"
-          className="w-full h-16"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,50 C360,100 720,0 1080,50 C1260,75 1350,25 1440,50 L1440,100 L0,100 Z"
-            fill="#2d1b69"
-          />
-        </svg>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
             <div className="flex items-center gap-2">
-  <span className="text-3xl animate-wiggle inline-block">
-    🤣
-  </span>
+  <House className="h-8 w-8 text-sunshine" />
   <span
-    className="text-3xl font-bold rainbow-text"
+    className="text-2xl font-extrabold"
     style={{ fontFamily: "var(--font-display)" }}
   >
     The Pun House
@@ -43,7 +28,7 @@ export function Footer() {
               rel="noopener noreferrer"
               className="mt-4 inline-block text-sm font-bold underline hover:text-bubblegum"
             >
-              📌 Follow us on Pinterest
+              Follow us on Pinterest
             </a>
           </div>
 
@@ -61,7 +46,7 @@ export function Footer() {
                   href="/shop?category=greeting-cards"
                   className="hover:text-bubblegum transition-colors"
                 >
-                  💌 Greeting Cards
+                  Greeting Cards
                 </Link>
               </li>
               <li>
@@ -69,7 +54,7 @@ export function Footer() {
                   href="/shop?category=t-shirts"
                   className="hover:text-bubblegum transition-colors"
                 >
-                  👕 T-Shirts
+                  T-Shirts
                 </Link>
               </li>
               <li>
@@ -77,7 +62,7 @@ export function Footer() {
                   href="/shop?category=sweatshirts"
                   className="hover:text-bubblegum transition-colors"
                 >
-                  🧥 Sweatshirts
+                  Sweatshirts
                 </Link>
               </li>
             </ul>
@@ -97,7 +82,7 @@ export function Footer() {
     href="/shipping"
     className="hover:text-bubblegum transition-colors"
   >
-    📦 Shipping Info
+    Shipping Info
   </Link>
 </li>
 
@@ -106,7 +91,7 @@ export function Footer() {
     href="/returns"
     className="hover:text-bubblegum transition-colors"
   >
-    🔄 Returns & Exchanges
+    Returns & Exchanges
   </Link>
 </li>
 
@@ -115,7 +100,7 @@ export function Footer() {
     href="/faq"
     className="hover:text-bubblegum transition-colors"
   >
-    ❓ FAQ
+    FAQ
   </Link>
 </li>
 
@@ -124,7 +109,7 @@ export function Footer() {
     href="/contact"
     className="hover:text-bubblegum transition-colors"
   >
-    📧 Contact Us
+    Contact Us
   </Link>
 </li>
 
@@ -133,7 +118,7 @@ export function Footer() {
     href="/privacy"
     className="hover:text-bubblegum transition-colors"
   >
-    🔒 Privacy Policy
+    Privacy Policy
   </Link>
 </li>
 
@@ -142,7 +127,7 @@ export function Footer() {
     href="/terms"
     className="hover:text-bubblegum transition-colors"
   >
-    📜 Terms of Service
+    Terms of Service
   </Link>
 </li>
             </ul>
@@ -158,15 +143,15 @@ export function Footer() {
             </h3>
             <p className="text-gray-300 text-sm mb-3">
               Subscribe for new puns, deals, and bad jokes delivered right to
-              your inbox! 📬
+              your inbox!
             </p>
             <NewsletterSignup />
           </div>
         </div>
 
         <div className="border-t border-white/10 mt-10 pt-6 text-center text-gray-400 text-sm">
-          <p>© 2026 The Pun House. All puns reserved. 🤓</p>
-          <p className="mt-1">Made with 💖 and way too many dad jokes.</p>
+          <p>© 2026 The Pun House. All puns reserved.</p>
+          <p className="mt-1">Made with love and way too many dad jokes.</p>
           <p className="mt-2"><Link href="/admin" prefetch={false} className="underline">Shop admin</Link></p>
         </div>
       </div>

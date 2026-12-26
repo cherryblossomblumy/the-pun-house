@@ -31,7 +31,7 @@ export function CardFivePack({ cards }: { cards: Card[] }) {
   return (
     <section id="five-cards" className="bg-sunshine/20 py-10">
       <div className="max-w-7xl mx-auto px-4">
-        <h2 className="text-2xl md:text-3xl font-bold text-retro-dark text-center" style={{ fontFamily: "var(--font-display)" }}>Any 5 cards ship free 💌</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-retro-dark text-center" style={{ fontFamily: "var(--font-display)" }}>Any 5 cards ship free </h2>
         <p className="mt-2 mb-5 text-center text-gray-700">Tap five you like and add them all at once.</p>
         <ul className="flex gap-3 overflow-x-auto pb-3 snap-x">
           {cards.map((card) => {
@@ -50,7 +50,7 @@ export function CardFivePack({ cards }: { cards: Card[] }) {
         </ul>
         <div className="mt-3 flex flex-col items-center gap-2">
           <button type="button" onClick={addAll} disabled={picked.length !== 5 || state === "adding"}
-            className="btn-fun min-h-12 w-full max-w-sm rounded-2xl bg-gradient-to-r from-bubblegum to-grape px-6 py-3 font-bold text-white shadow-lg disabled:opacity-60">
+            className="btn-fun min-h-12 w-full max-w-sm rounded-2xl bg-retro-dark px-6 py-3 font-bold text-white shadow-lg disabled:opacity-60">
             {state === "adding" ? "Adding..." : picked.length === 5 ? `Add 5 cards, $${total.toFixed(2)}, free shipping` : `${picked.length} of 5 picked`}
           </button>
           <p role="status" className="text-sm font-semibold text-retro-dark">

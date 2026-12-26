@@ -13,7 +13,7 @@ export function NewsletterSignup() {
       setDone(true);
     }catch(reason){setError(reason instanceof Error?reason.message:"We couldn’t save your signup. Please try again.");}finally{setSaving(false);}
   }
-  if (done) return <p role="status" className="text-sunshine font-bold">You&apos;re on the list! 🎉</p>;
+  if (done) return <p role="status" className="text-sunshine font-bold">You&apos;re on the list! </p>;
   return <form onSubmit={submit}>
     <div className="flex gap-2">
       <input type="email" name="email" required maxLength={254} autoComplete="email" aria-label="Email for updates" placeholder="your@email.com" className="min-w-0 flex-1 px-3 py-2 rounded-full bg-white/10 border border-grape-light text-white placeholder-gray-400 text-sm focus:outline-none focus:border-bubblegum" />

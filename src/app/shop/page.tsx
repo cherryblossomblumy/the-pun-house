@@ -63,6 +63,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
       price: products.price,
       comparePrice: products.comparePrice,
       image: products.image,
+      images: products.images,
       featured: products.featured,
       bestSeller: products.bestSeller,
       notifyOnly: products.notifyOnly,
@@ -93,36 +94,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="bg-gradient-to-r from-[#4c1d95] via-[#a3245f] to-[#1e4f8f] py-8 md:py-16 text-white text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <div className="hidden md:block absolute top-5 left-10 text-6xl animate-float">
-            🛍️
-          </div>
-          <div className="hidden md:block absolute bottom-5 right-10 text-6xl animate-float stagger-3">
-            🎁
-          </div>
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4">
-          <h1
-            className="text-4xl md:text-5xl font-bold mb-3"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {occasion
-              ? `${occasion.emoji} ${occasion.name}`
-              : currentCategory
-              ? `${currentCategory.emoji} ${currentCategory.name}`
-              : "🛍️ Shop All Puns"}
-          </h1>
-
-          <p className="text-lg font-semibold text-white">
-            {occasion
-              ? occasion.blurb
-              : currentCategory
-              ? currentCategory.description
-              : "Browse our entire collection of pun-tastic goodies!"}
-          </p>
+      <section className="bg-blush px-5 py-8 md:py-12">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-4xl font-extrabold md:text-6xl" style={{ fontFamily: "var(--font-display)" }}>{occasion ? occasion.name : currentCategory ? currentCategory.name : "All the puns"}</h1>
+          <p className="mt-2 text-lg">{occasion ? occasion.blurb : currentCategory ? currentCategory.description : "Cards, tees and sweatshirts."}</p>
         </div>
       </section>
 
@@ -131,10 +106,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           key={`${occasion?.key ?? ""}|${categorySlug ?? ""}`}
           occasion={occasion?.key ?? ""}
           category={currentCategory?.slug ?? ""}
-          occasions={occasions.map((o) => ({ value: o.key, label: `${o.emoji} ${o.name}` }))}
+          occasions={occasions.map((o) => ({ value: o.key, label: o.name }))}
           categories={allCategories
             .filter((cat) => allProducts.some((p) => p.categorySlug === cat.slug))
-            .map((cat) => ({ value: cat.slug, label: `${cat.emoji} ${cat.name}` }))}
+            .map((cat) => ({ value: cat.slug, label: cat.name }))}
           combos={combos}
         />
 
@@ -144,12 +119,12 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
           <span className="font-bold text-grape">
             {filteredProducts.length}
           </span>{" "}
-          pun-derful products
+          pun-derful finds
         </p>
 
         {/* Product Grid */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 gap-y-9 sm:gap-x-5">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}
@@ -164,13 +139,14 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                 notifyOnly={product.notifyOnly}
                 needsChoice={hasOptions(product.options)}
                 featured={product.featured}
+                images={product.images}
                 categoryEmoji={product.categoryEmoji}
               />
             ))}
           </div>
         ) : (
           <div className="text-center py-20">
-            <span className="text-6xl block mb-4">😢</span>
+            
 
             <h3
               className="text-2xl font-bold text-retro-dark"

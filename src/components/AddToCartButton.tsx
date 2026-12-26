@@ -27,16 +27,16 @@ export function AddToCartButton({ productId, size, color, blocked }: { productId
         className={`btn-fun flex-1 font-bold text-lg py-4 rounded-2xl shadow-xl transition-all ${
           added
             ? "bg-gradient-to-r from-mint to-sky text-white"
-            : "bg-gradient-to-r from-bubblegum to-grape text-white"
+            : "bg-retro-dark text-white"
         } disabled:opacity-60`}
         style={{ fontFamily: "var(--font-display)" }}
       >
         {adding ? (
           <span className="inline-flex items-center gap-2">
-            <span className="animate-spin">🔄</span> Adding...
+            <span className="animate-spin"></span> Adding...
           </span>
         ) : added ? (
-          <span>✅ Added to Cart!</span>
+          <span>Added to Cart!</span>
         ) : (
           <span>{blocked || "Add to Cart"}</span>
         )}

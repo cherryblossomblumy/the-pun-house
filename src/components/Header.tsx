@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 import { useState } from "react";
+import { Bag, House } from "./Icons";
 
 export function Header() {
   const { totalItems, showCartNotification } = useCart();
@@ -10,15 +11,13 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-4 border-bubblegum shadow-lg">
+      <header className="sticky top-0 z-50 bg-retro-bg/95 backdrop-blur-md border-b border-retro-dark/10">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl sm:text-3xl md:text-4xl animate-wiggle inline-block">
-              🤣
-            </span>
+            <House className="h-8 w-8 text-bubblegum transition-transform group-hover:-rotate-6" />
             <span
-              className="whitespace-nowrap text-xl sm:text-2xl md:text-3xl font-bold rainbow-text"
+              className="whitespace-nowrap text-xl sm:text-2xl font-extrabold"
               style={{ fontFamily: "var(--font-display)" }}
             >
               The Pun House
@@ -26,37 +25,11 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-6">
-            <Link
-              href="/"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              Home
-            </Link>
-            <Link
-              href="/shop"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              Shop All
-            </Link>
-            <Link
-              href="/shop?category=greeting-cards"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              💌 Cards
-            </Link>
-            <Link
-              href="/shop?category=t-shirts"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              👕 Shirts
-            </Link>
-            <Link
-              href="/shop?category=sweatshirts"
-              className="font-semibold text-retro-dark hover:text-bubblegum transition-colors text-lg"
-            >
-              🧥 Sweatshirts
-            </Link>
+          <nav className="hidden lg:flex items-center gap-8">
+            <Link href="/shop" className="font-medium underline-offset-8 hover:underline decoration-bubblegum decoration-2">Shop all</Link>
+            <Link href="/shop?category=greeting-cards" className="font-medium underline-offset-8 hover:underline decoration-bubblegum decoration-2">Cards</Link>
+            <Link href="/shop?category=t-shirts" className="font-medium underline-offset-8 hover:underline decoration-bubblegum decoration-2">Tees</Link>
+            <Link href="/shop?category=sweatshirts" className="font-medium underline-offset-8 hover:underline decoration-bubblegum decoration-2">Sweatshirts</Link>
           </nav>
 
           {/* Cart + Mobile Menu */}
@@ -64,13 +37,9 @@ export function Header() {
             <Link
               href="/cart"
               aria-label={totalItems ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"}
-              className="relative btn-fun bg-gradient-to-r from-bubblegum to-grape text-white px-3 sm:px-4 py-2 min-h-11 rounded-full font-bold text-lg shadow-lg flex shrink-0 items-center gap-2 whitespace-nowrap"
+              className="relative btn-fun bg-retro-dark text-white px-3 sm:px-4 py-2 min-h-11 rounded-full font-bold flex shrink-0 items-center gap-2 whitespace-nowrap"
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21.5 8H6" />
-                <circle cx="10" cy="20.5" r="1.4" />
-                <circle cx="17.5" cy="20.5" r="1.4" />
-              </svg>
+              <Bag className="h-6 w-6 shrink-0" />
               <span className="hidden sm:inline">Cart</span>
               {totalItems > 0 && (
                 <span aria-hidden="true" className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-full bg-sunshine px-1.5 text-xs font-bold tabular-nums text-retro-dark">
@@ -91,41 +60,41 @@ export function Header() {
 
         {/* Mobile Menu */}
         {menuOpen && (
-          <div className="lg:hidden bg-white border-t-2 border-bubblegum-light px-4 py-4 space-y-3 animate-slide-up">
+          <div className="lg:hidden bg-white border-t border-retro-dark/10 px-4 py-4 space-y-3 animate-slide-up">
             <Link
               href="/"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
               onClick={() => setMenuOpen(false)}
             >
-              🏠 Home
+              Home
             </Link>
             <Link
               href="/shop"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
               onClick={() => setMenuOpen(false)}
             >
-              🛍️ Shop All
+              Shop All
             </Link>
             <Link
               href="/shop?category=greeting-cards"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
               onClick={() => setMenuOpen(false)}
             >
-              💌 Greeting Cards
+              Greeting Cards
             </Link>
             <Link
               href="/shop?category=t-shirts"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
               onClick={() => setMenuOpen(false)}
             >
-              👕 T-Shirts
+              T-Shirts
             </Link>
             <Link
               href="/shop?category=sweatshirts"
               className="block font-semibold text-lg text-retro-dark hover:text-bubblegum"
               onClick={() => setMenuOpen(false)}
             >
-              🧥 Sweatshirts
+              Sweatshirts
             </Link>
           </div>
         )}
@@ -133,8 +102,8 @@ export function Header() {
 
       {/* Cart notification toast */}
       {showCartNotification && (
-        <div className="fixed top-20 right-4 z-50 bg-gradient-to-r from-mint to-sky text-white px-6 py-3 rounded-2xl shadow-2xl animate-pop-in font-bold text-lg">
-          ✅ Added to cart! You&apos;re pun-stoppable! 🎉
+        <div className="fixed top-20 right-4 z-50 bg-retro-dark text-white px-6 py-3 rounded-2xl shadow-2xl animate-pop-in font-bold text-lg">
+          Added to cart. You&apos;re pun-stoppable!
         </div>
       )}
     </>

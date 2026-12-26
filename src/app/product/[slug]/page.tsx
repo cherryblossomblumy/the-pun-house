@@ -1,3 +1,5 @@
+import { Truck, Pencil } from "@/components/Icons";
+import { ProductCard } from "@/components/ProductCard";
 import { db } from "@/db";
 import { products, categories } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
@@ -159,8 +161,11 @@ export default async function ProductPage({
       price: products.price,
       comparePrice: products.comparePrice,
       image: products.image,
+      images: products.images,
       featured: products.featured,
       bestSeller: products.bestSeller,
+      notifyOnly: products.notifyOnly,
+      options: products.options,
       categoryEmoji: categories.emoji,
     })
     .from(products)
@@ -206,7 +211,7 @@ export default async function ProductPage({
             href={`/shop?category=${product.categorySlug}`}
             className="whitespace-nowrap hover:text-bubblegum"
           >
-            {product.categoryEmoji} {product.categoryName}
+            {product.categoryName}
           </Link>
           <span>›</span>
           <span className="min-w-0 text-retro-dark font-semibold">
@@ -233,7 +238,7 @@ export default async function ProductPage({
                 href={`/shop?category=${product.categorySlug}`}
                 className="bg-grape/10 text-grape font-semibold text-sm px-3 py-1 rounded-full hover:bg-grape/20 transition-colors"
               >
-                {product.categoryEmoji} {product.categoryName}
+                {product.categoryName}
               </Link>
             </div>
 
@@ -308,26 +313,16 @@ export default async function ProductPage({
             </>}
 
             {/* Description */}
-            <div className="bg-cream rounded-2xl p-6 mb-6 border-2 border-sunshine/30">
+            <div className="border-y border-retro-dark/10 py-5 mb-4">
               <p className="text-gray-700 leading-relaxed whitespace-pre-line">
                 {product.description}
               </p>
             </div>
 
             {/* Perks */}
-            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-6">
-              {[
-                { emoji: "🚚", text: "Free shipping $35+" },
-                { emoji: "📦", text: "Ships in 2–4 business days" },
-              ].map((perk, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2 whitespace-nowrap text-sm text-gray-600"
-                >
-                  <span>{perk.emoji}</span>
-                  <span>{perk.text}</span>
-                </div>
-              ))}
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-2 text-sm font-medium">
+              <span className="flex items-center gap-2 whitespace-nowrap"><Truck className="h-5 w-5" /> Free shipping $35+</span>
+              <span className="flex items-center gap-2 whitespace-nowrap"><Pencil className="h-5 w-5" /> Ships in 2–4 business days</span>
             </div>
           </div>
         </div>
@@ -342,40 +337,12 @@ export default async function ProductPage({
             className="text-2xl md:text-3xl font-bold text-retro-dark text-center mb-8"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            You Might Also Like 💝
+            You might also like
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 gap-y-8 sm:gap-x-5">
             {relatedProducts.map((p) => (
-              <div
-                key={p.id}
-                className="product-card bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-transparent hover:border-bubblegum"
-              >
-                <Link href={`/product/${p.slug}`}>
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="w-full aspect-square object-cover"
-                  />
-
-                  <div className="p-4">
-                    <h3
-                      className="font-bold text-retro-dark"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {p.name}
-                    </h3>
-
-                    {p.tagline && p.tagline.length <= 80 && <p className="text-sm text-gray-500">
-                      {p.tagline}
-                    </p>}
-
-                    <span className="text-grape font-bold text-lg mt-2 block">
-                      ${parseFloat(p.price).toFixed(2)}
-                    </span>
-                  </div>
-                </Link>
-              </div>
+              <ProductCard key={p.id} {...p} needsChoice={hasOptions(p.options)} />
             ))}
           </div>
         </section>

@@ -16,6 +16,7 @@ interface ProductCardProps {
   notifyOnly?: boolean;
   needsChoice?: boolean;
   categoryEmoji?: string;
+  images?: string[] | null;
 }
 
 export function ProductCard({
@@ -28,7 +29,7 @@ export function ProductCard({
   image,
   bestSeller,
   featured,
-  categoryEmoji,
+  images,
   notifyOnly,
   needsChoice,
 }: ProductCardProps) {
@@ -42,81 +43,25 @@ export function ProductCard({
       )
     : 0;
 
+  const back = images && images.length > 1 && images[1] !== image ? images[1] : null;
+  const action = "btn-fun mt-3 inline-flex h-11 items-center justify-center self-start rounded-full border-2 border-retro-dark px-4 text-sm font-bold hover:bg-retro-dark hover:text-white disabled:opacity-50";
+
   return (
-    <div className="product-card bg-white rounded-3xl overflow-hidden shadow-lg border-2 border-transparent hover:border-bubblegum relative group h-full flex flex-col">
-      {/* Badges */}
-      <div className="absolute top-3 left-3 z-10 flex flex-col gap-2">
-        {discount > 0 && (
-          <span className="sale-badge bg-gradient-to-r from-bubblegum to-grape text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
-            💥 {discount}% OFF
-          </span>
-        )}
-      </div>
-
-      {categoryEmoji && (
-        <span className="hidden sm:block absolute top-3 right-3 z-10 text-2xl opacity-70 group-hover:opacity-100 group-hover:scale-125 transition-all">
-          {categoryEmoji}
-        </span>
-      )}
-
-      {/* Image */}
-      <Link href={`/product/${slug}`}>
-        <div className="relative overflow-hidden aspect-square">
-          <img
-            src={image}
-            alt={name}
-            className="w-full aspect-square object-cover group-hover:scale-110 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        </div>
+    <div className="reveal group relative flex h-full flex-col">
+      <Link href={`/product/${slug}`} className="swap relative block aspect-square overflow-hidden rounded-2xl bg-cream">
+        <img src={image} alt={name} loading="lazy" className="swap-front h-full w-full object-cover" />
+        {back && <img src={back} alt="" loading="lazy" className="swap-back absolute inset-0 h-full w-full object-cover opacity-0" />}
+        {discount > 0 && <span className="absolute left-3 top-3 rounded-full bg-butter px-3 py-1 text-xs font-bold">{discount}% off</span>}
       </Link>
-
-      {/* Content */}
-      <div className="p-3 sm:p-5 flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col pt-3">
         <Link href={`/product/${slug}`}>
-          <h3
-            className="font-bold text-sm sm:text-lg text-retro-dark group-hover:text-bubblegum transition-colors leading-tight sm:min-h-[2.5em]"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            {name}
-          </h3>
+          <h3 className="line-clamp-2 text-sm font-bold leading-snug group-hover:text-grape sm:text-base" style={{ fontFamily: "var(--font-body)", letterSpacing: 0 }}>{name}</h3>
         </Link>
-        {tagline && tagline.length <= 80 && <p className="hidden sm:block text-sm text-gray-500 mt-1">{tagline}</p>}
-
-        {/* Price */}
-        <div className="flex items-center gap-2 mt-2 sm:mt-3">
-          <span
-            className="text-xl font-bold text-grape"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            ${parseFloat(price).toFixed(2)}
-          </span>
-          {comparePrice && (
-            <span className="text-sm text-gray-600 line-through">
-              ${parseFloat(comparePrice).toFixed(2)}
-            </span>
-          )}
-        </div>
-
-        {/* Card action: same size and position on every card */}
-        <div className="mt-auto pt-3 sm:pt-4">
-          {notifyOnly ? (
-            <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
-              🔔 Notify me
-            </Link>
-          ) : needsChoice ? (
-            <Link href={`/product/${slug}`} className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg">
-              Choose size
-            </Link>
-          ) : (
-            <button
-              onClick={() => addToCart(id)}
-              disabled={isLoading}
-              className="btn-fun flex h-12 w-full items-center justify-center rounded-2xl bg-gradient-to-r from-bubblegum to-grape text-sm font-bold text-white shadow-lg disabled:opacity-50"
-            >
-              {isLoading ? "Adding..." : "Add to Cart"}
-            </button>
-          )}
+        <p className="mt-1 text-sm sm:text-base">${parseFloat(price).toFixed(2)}{comparePrice && <span className="ml-2 text-gray-500 line-through">${parseFloat(comparePrice).toFixed(2)}</span>}</p>
+        <div className="mt-auto flex">
+          {notifyOnly ? <Link href={`/product/${slug}`} className={action}>Notify me</Link>
+            : needsChoice ? <Link href={`/product/${slug}`} className={action}>Choose size</Link>
+            : <button onClick={() => addToCart(id)} disabled={isLoading} className={action}>{isLoading ? "Adding..." : "Add to cart"}</button>}
         </div>
       </div>
     </div>

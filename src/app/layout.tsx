@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     images: [{ url: "/share.jpg", width: 1200, height: 630, alt: "The Pun House" }],
   },
   twitter: { card: "summary_large_image" },
-  title: "The Pun House 🎉 — Puns So Good, They Hurt",
+  title: "The Pun House | Puns So Good, They Hurt",
   description:
     "The punniest shop on the internet! Greeting cards, T-shirts and sweatshirts that'll make you groan and grin.",
 };
@@ -35,12 +35,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body
-        className="bg-retro-bg text-retro-dark antialiased font-body halftone-bg min-h-screen flex flex-col"
+        className="bg-retro-bg text-retro-dark antialiased font-body min-h-screen flex flex-col"
         style={{ fontFamily: "var(--font-body)" }}
       >
         <CartProvider>

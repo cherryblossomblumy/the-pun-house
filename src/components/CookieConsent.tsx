@@ -26,18 +26,10 @@ export function CookieConsent() {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[100] border-t-2 border-grape/20 bg-white shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 py-4 md:py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="fixed bottom-3 left-3 right-3 z-[100] rounded-2xl border border-retro-dark/15 bg-white shadow-xl sm:right-auto sm:max-w-sm">
+      <div className="flex flex-col gap-2 p-3">
         <div className="max-w-3xl">
-          <p className="font-bold text-retro-dark mb-1">
-            We use cookies 🍪
-          </p>
-
-          <p className="text-sm text-gray-600 leading-6">
-            We use analytics cookies to understand how people use The Pun
-            House and help us improve the site. You can choose whether to
-            allow analytics cookies.
-          </p>
+          <p className="text-sm leading-5">OK to use analytics cookies? They help us improve the shop.</p>
         </div>
 
         <div className="flex flex-wrap gap-2 shrink-0">
@@ -52,7 +44,7 @@ export function CookieConsent() {
           <button
             type="button"
             onClick={() => handleConsent("accepted")}
-            className="px-5 py-2 rounded-full bg-grape text-white font-bold text-sm hover:bg-bubblegum transition-colors"
+            className="px-5 py-2 rounded-full bg-retro-dark text-white font-bold text-sm hover:bg-grape transition-colors"
           >
             Accept Analytics
           </button>

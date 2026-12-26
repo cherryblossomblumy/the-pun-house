@@ -10,7 +10,7 @@ function CheckoutSuccessContent() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-20 text-center">
-      <span className="text-8xl block mb-6">🎉</span>
+      <span className="text-8xl block mb-6"></span>
 
       <h1
         className="text-4xl md:text-5xl font-bold text-retro-dark mb-4"
@@ -32,10 +32,10 @@ function CheckoutSuccessContent() {
 
       <Link
         href="/shop"
-        className="btn-fun inline-flex items-center gap-2 bg-gradient-to-r from-bubblegum to-grape text-white font-bold text-lg px-8 py-4 rounded-full shadow-xl"
+        className="btn-fun inline-flex items-center gap-2 bg-retro-dark text-white font-bold text-lg px-8 py-4 rounded-full shadow-xl"
         style={{ fontFamily: "var(--font-display)" }}
       >
-        🛍️ Keep Shopping
+        Keep Shopping
       </Link>
     </div>
   );
