@@ -126,7 +126,9 @@ try {
     if (blank.rowCount) {
       const cleared = await client.query("UPDATE products SET description = replace(description, $1, '') WHERE slug='better-than-a-hole-in-one'",
         [" The inside is blank, so that part's up to you."]);
-      console.log("notify release: blank note removed from " + cleared.rowCount);
+      const par = await client.query("UPDATE products SET description = replace(description, $1, '') WHERE slug='best-by-par-birthday'",
+        [" The inside is blank, so you can write your own birthday message."]);
+      console.log("notify release: blank note removed from " + (cleared.rowCount + par.rowCount));
     }
     await client.query("COMMIT");
   } else {
