@@ -13,6 +13,9 @@ if (!stripeSecretKey) {
 
 const stripe = new Stripe(stripeSecretKey);
 
+// Sales tax stays off until the Florida registration is approved and added in Stripe Tax.
+const salesTax = process.env.NEXT_PUBLIC_SALES_TAX === "on";
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -92,7 +95,9 @@ export async function POST(request: NextRequest) {
       items.map((item) => ({
         price_data: {
           currency: "usd",
+          ...(salesTax && { tax_behavior: "exclusive" as const }),
           product_data: {
+            ...(salesTax && { tax_code: "txcd_99999999" }), // general tangible goods
             name: item.size || item.color ? `${item.name} (${choiceLabel(item.size, item.color)})` : item.name,
           },
           unit_amount: Math.round(Number(item.price) * 100),
@@ -104,7 +109,10 @@ export async function POST(request: NextRequest) {
       lineItems.push({
         price_data: {
           currency: "usd",
+          ...(salesTax && { tax_behavior: "exclusive" as const }),
           product_data: {
+            // Florida taxes shipping the buyer cannot avoid (Fla. Admin. Code 12A-1.045), so it uses the goods code.
+            ...(salesTax && { tax_code: "txcd_99999999" }),
             name: "Shipping",
           },
           unit_amount: 499,
@@ -143,6 +151,7 @@ if (!siteUrl) {
     const checkoutSession = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
+      ...(salesTax && { automatic_tax: { enabled: true } }),
       shipping_address_collection: {
         allowed_countries: ["US"],
       },

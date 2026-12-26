@@ -219,7 +219,7 @@ export default function CartPage() {
                   className="font-bold text-lg text-retro-dark"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  Total
+                  {process.env.NEXT_PUBLIC_SALES_TAX === "on" ? "Total before tax" : "Total"}
                 </span>
                 <span
                   className="font-bold text-xl text-grape"
@@ -244,6 +244,7 @@ export default function CartPage() {
 </button>
 
             <p className="text-center text-xs text-gray-600 mt-3">
+              {process.env.NEXT_PUBLIC_SALES_TAX === "on" && <>Sales tax, if any, is added at checkout.<br /></>}
               🔒 Secure checkout
             </p>
 

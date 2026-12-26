@@ -424,6 +424,11 @@ export default function OrdersPage() {
                       <p className="text-2xl font-bold text-retro-dark mt-2">
                         ${order.total}
                       </p>
+                      {Number(order.total) - Number(order.subtotal) - Number(order.shipping) > 0.004 && (
+                        <p className="text-sm text-gray-500">
+                          includes ${(Number(order.total) - Number(order.subtotal) - Number(order.shipping)).toFixed(2)} sales tax
+                        </p>
+                      )}
                     </div>
                   </div>
                 </button>
